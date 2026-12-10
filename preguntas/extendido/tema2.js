@@ -1,8 +1,9 @@
-const preguntasTema2 = [
+registrarPreguntas("extendido", 2, [
     // --- BLOQUE 1: COPIAS DE SEGURIDAD (tar, rsync, dd, cintas) ---
     {
         number: 1,
         tema: 2,
+        objetivo: "206.2",
         text: "¿Qué opción del comando `tar` se utiliza específicamente para comprimir un archivo de archivo utilizando la herramienta `xz`?",
         options: [
             "-z",
@@ -16,6 +17,7 @@ const preguntasTema2 = [
     {
         number: 2,
         tema: 2,
+        objetivo: "206.2",
         text: "¿Qué opción del comando `tar` se utiliza para comprimir un archivo con `bzip2`?",
         options: [
             "-j",
@@ -29,6 +31,7 @@ const preguntasTema2 = [
     {
         number: 3,
         tema: 2,
+        objetivo: "206.2",
         text: "¿Qué flag del comando `tar` permite listar el contenido de un archivo `.tar` sin extraerlo en el disco?",
         options: [
             "-x",
@@ -42,6 +45,7 @@ const preguntasTema2 = [
     {
         number: 4,
         tema: 2,
+        objetivo: "206.2",
         text: "¿Cuál es el comando correcto para realizar una copia bit a bit directa del disco `/dev/sdb` al archivo `/backup/disco.img` en bloques de 4 megabytes?",
         options: [
             "dd if=/dev/sdb of=/backup/disco.img bs=4M",
@@ -55,6 +59,7 @@ const preguntasTema2 = [
     {
         number: 5,
         tema: 2,
+        objetivo: "206.2",
         text: "Si inviertes por error los parámetros `if` y `of` ejecutando `dd if=/backup/disco.img of=/dev/sdb`, ¿qué sucede?",
         options: [
             "Se sobrescribirá por completo el dispositivo `/dev/sdb` perdiendo todos sus datos existentes.",
@@ -68,6 +73,7 @@ const preguntasTema2 = [
     {
         number: 6,
         tema: 2,
+        objetivo: "206.2",
         text: "¿Qué opción de `rsync` es la forma abreviada equivalente a habilitar el modo archivo (`-rlptgoD`), el cual preserva enlaces, permisos, tiempos, propietarios y grupos?",
         options: [
             "-a",
@@ -81,6 +87,7 @@ const preguntasTema2 = [
     {
         number: 7,
         tema: 2,
+        objetivo: "206.2",
         text: "En `rsync`, ¿cuál es la diferencia crucial entre ejecutar `rsync -a /origen/ /destino` (con barra final en origen) y `rsync -a /origen /destino` (sin barra final)?",
         options: [
             "Con barra se copian los CONTENIDOS dentro de `/destino/`; sin barra se crea la subcarpeta `/destino/origen/`.",
@@ -94,6 +101,7 @@ const preguntasTema2 = [
     {
         number: 8,
         tema: 2,
+        objetivo: "206.2",
         text: "¿Qué opción de `rsync` asegura que los archivos eliminados en el directorio de origen también sean borrados en la copia del directorio de destino?",
         options: [
             "--delete",
@@ -107,6 +115,7 @@ const preguntasTema2 = [
     {
         number: 9,
         tema: 1,
+        objetivo: "206.2",
         text: "¿Qué archivo o dispositivo especial en `/dev/` se utiliza para interactuar con unidades de cinta SCSI en modo NO rebobinado (no-rewind)?",
         options: [
             "/dev/nst0",
@@ -120,6 +129,7 @@ const preguntasTema2 = [
     {
         number: 10,
         tema: 2,
+        objetivo: "206.2",
         text: "¿Qué comando CLI se utiliza para controlar operaciones físicas en unidades de cinta magnética como rebobinar (`rewind`) o expulsar (`eject`)?",
         options: [
             "mt",
@@ -135,6 +145,7 @@ const preguntasTema2 = [
     {
         number: 11,
         tema: 2,
+        objetivo: "206.1",
         text: "En el proceso de compilación tradicional de tres pasos (`./configure && make && make install`), ¿cuál es la responsabilidad de `./configure`?",
         options: [
             "Comprobar las dependencias del sistema, librerías y arquitectura para generar el archivo `Makefile`.",
@@ -148,6 +159,7 @@ const preguntasTema2 = [
     {
         number: 12,
         tema: 2,
+        objetivo: "206.1",
         text: "Si deseas cambiar el directorio de instalación por defecto de un programa compilado desde fuente de `/usr/local` a `/opt/programa`, ¿qué opción debes pasarle a `./configure`?",
         options: [
             "--prefix=/opt/programa",
@@ -161,6 +173,7 @@ const preguntasTema2 = [
     {
         number: 13,
         tema: 2,
+        objetivo: "206.1",
         text: "Durante la compilación de un software en C, si `./configure` falla indicando la falta de `gcc`, ¿qué grupo o paquete esencial se debe instalar en Debian/Ubuntu?",
         options: [
             "build-essential",
@@ -174,6 +187,7 @@ const preguntasTema2 = [
     {
         number: 14,
         tema: 2,
+        objetivo: "206.1",
         text: "¿Qué metapaquete o grupo de paquetes equivalente se debe instalar en Red Hat / CentOS para disponer del compilador y herramientas de compilación?",
         options: [
             "\"Development Tools\"",
@@ -187,6 +201,7 @@ const preguntasTema2 = [
     {
         number: 15,
         tema: 2,
+        objetivo: "206.1",
         text: "¿Qué comando procesa las instrucciones dentro de `Makefile` para traducir el código fuente en código máquina/objetos ejecutable?",
         options: [
             "make",
@@ -200,6 +215,7 @@ const preguntasTema2 = [
     {
         number: 16,
         tema: 2,
+        objetivo: "206.1",
         text: "Generalmente, ¿cuál de los tres comandos del flujo de compilación requiere permisos de superusuario (`root` o `sudo`)?",
         options: [
             "make install",
@@ -213,6 +229,7 @@ const preguntasTema2 = [
     {
         number: 17,
         tema: 2,
+        objetivo: "206.1",
         text: "¿Qué herramienta se utiliza para aplicar un archivo de diferencias (`.patch` o `.diff`) al código fuente de un programa antes de compilar?",
         options: [
             "patch",
@@ -226,6 +243,7 @@ const preguntasTema2 = [
     {
         number: 18,
         tema: 2,
+        objetivo: "206.1",
         text: "Si tienes un archivo de parche `cambios.patch` generado desde la raíz del árbol de código fuente y estás situado dentro de dicho directorio, ¿qué parámetro usas con `patch` para omitir el primer nivel del prefijo de directorio en la ruta?",
         options: [
             "patch -p1 < cambios.patch",
@@ -239,6 +257,7 @@ const preguntasTema2 = [
     {
         number: 19,
         tema: 2,
+        objetivo: "206.1",
         text: "¿Qué opción del comando `patch` permite revertir o deshacer un parche que ya fue aplicado previamente?",
         options: [
             "-R",
@@ -254,6 +273,7 @@ const preguntasTema2 = [
     {
         number: 20,
         tema: 2,
+        objetivo: "206.3",
         text: "¿Qué comando permite enviar un mensaje broadcast inmediato a las terminales activas de TODOS los usuarios conectados al sistema?",
         options: [
             "wall",
@@ -267,6 +287,7 @@ const preguntasTema2 = [
     {
         number: 21,
         tema: 2,
+        objetivo: "206.3",
         text: "Si deseas enviar un mensaje privado de terminal únicamente al usuario 'kevin' conectado en la terminal `tty4`, ¿qué comando usas?",
         options: [
             "write kevin tty4",
@@ -280,6 +301,7 @@ const preguntasTema2 = [
     {
         number: 22,
         tema: 2,
+        objetivo: "206.3",
         text: "¿Qué comando permite a un usuario bloquear o permitir la recepción de mensajes enviados a través de `write` o `wall` en su terminal?",
         options: [
             "mesg",
@@ -293,6 +315,7 @@ const preguntasTema2 = [
     {
         number: 23,
         tema: 2,
+        objetivo: "206.3",
         text: "Si un usuario ejecuta el comando `mesg n`, ¿quién de los siguientes puede SEGUIR enviándole mensajes a su terminal utilizando `wall`?",
         options: [
             "El usuario root",
@@ -306,6 +329,7 @@ const preguntasTema2 = [
     {
         number: 24,
         tema: 2,
+        objetivo: "206.3",
         text: "¿Qué comando de la interfaz gráfica (entorno X11/Desktop) envía notificaciones emergentes de escritorio al entorno visual del usuario?",
         options: [
             "notify-send",
@@ -319,6 +343,7 @@ const preguntasTema2 = [
     {
         number: 25,
         tema: 2,
+        objetivo: "206.3",
         text: "¿Cuál es el archivo de texto plano cuyo contenido se muestra a los usuarios ANTES del prompt de inicio de sesión (login) en una consola local?",
         options: [
             "/etc/issue",
@@ -332,6 +357,7 @@ const preguntasTema2 = [
     {
         number: 26,
         tema: 2,
+        objetivo: "206.3",
         text: "¿Qué archivo de texto plano está diseñado para mostrar advertencias o banners de bienvenida a los usuarios que se conectan de forma remota a través de red (ej. SSH o Telnet) ANTES de autenticarse?",
         options: [
             "/etc/issue.net",
@@ -345,6 +371,7 @@ const preguntasTema2 = [
     {
         number: 27,
         tema: 2,
+        objetivo: "206.3",
         text: "¿Cuál es el archivo cuyo contenido se muestra a los usuarios DESPUÉS de haber completado con éxito la autenticación y el inicio de sesión (login)?",
         options: [
             "/etc/motd",
@@ -360,6 +387,7 @@ const preguntasTema2 = [
     {
         number: 28,
         tema: 2,
+        objetivo: "200.1",
         text: "¿Qué comando de monitorización muestra el uso de memoria RAM e intercambio (Swap) en el sistema expresado en valores legibles como Megabytes o Gigabytes mediante `-h` o `-m`?",
         options: [
             "free",
@@ -373,6 +401,7 @@ const preguntasTema2 = [
     {
         number: 29,
         tema: 2,
+        objetivo: "200.1",
         text: "En la salida del comando `vmstat`, ¿qué indica si la columna 'b' bajo la sección de procesos tiene un valor superior a 0?",
         options: [
             "Procesos bloqueados en espera ininterrumpida de operaciones de Entrada/Salida (I/O).",
@@ -386,6 +415,7 @@ const preguntasTema2 = [
     {
         number: 30,
         tema: 2,
+        objetivo: "200.1",
         text: "En la salida de `vmstat`, ¿qué indican valores elevados en las columnas `si` y `so`?",
         options: [
             "Intensas operaciones de 'Swap In' y 'Swap Out' indicando saturación de RAM física.",
@@ -399,6 +429,7 @@ const preguntasTema2 = [
     {
         number: 31,
         tema: 2,
+        objetivo: "200.1",
         text: "¿Qué comando interactivo muestra el consumo de I/O de disco en tiempo real filtrado por cada proceso individual (similar a `top` para procesador)?",
         options: [
             "iotop",
@@ -412,6 +443,7 @@ const preguntasTema2 = [
     {
         number: 32,
         tema: 2,
+        objetivo: "200.1",
         text: "¿Qué comando recopila y reporta estadísticas de rendimiento del sistema (CPU, I/O, memoria) de forma histórica o en intervalos fijos (ej: `sar 1 4`)?",
         options: [
             "sar",
@@ -425,6 +457,7 @@ const preguntasTema2 = [
     {
         number: 33,
         tema: 2,
+        objetivo: "200.1",
         text: "¿Qué herramienta CLI se utiliza para listar todos los archivos y sockets abiertos por los procesos en ejecución?",
         options: [
             "lsof",
@@ -438,6 +471,7 @@ const preguntasTema2 = [
     {
         number: 34,
         tema: 2,
+        objetivo: "200.1",
         text: "¿Qué comando te permite identificar de forma rápida qué PID de proceso está utilizando un archivo o un punto de montaje específico (ej. `/mnt/usb`) e impedir su desmontaje?",
         options: [
             "fuser",
@@ -451,6 +485,7 @@ const preguntasTema2 = [
     {
         number: 35,
         tema: 2,
+        objetivo: "200.1",
         text: "¿Qué herramienta interactivamente muestra el consumo de ancho de banda de red agrupado por conexiones y hosts en tiempo real (similar a `top` para la red)?",
         options: [
             "iftop",
@@ -464,6 +499,7 @@ const preguntasTema2 = [
     {
         number: 36,
         tema: 2,
+        objetivo: "200.1",
         text: "¿Qué utilidad avanzada de captura de paquetes permite analizar el tráfico de red en modo promiscuo desde la CLI?",
         options: [
             "tcpdump",
@@ -1308,4 +1344,4 @@ const preguntasTema2 = [
         correct: 0,
         justification: "`ss` (Socket Statistics) analiza el estado de sockets del sistema de forma eficiente desde el espacio de kernel."
     }
-];
+]);

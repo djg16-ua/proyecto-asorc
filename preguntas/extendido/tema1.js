@@ -1,8 +1,9 @@
-const preguntasTema1 = [
+registrarPreguntas("extendido", 1, [
   // --- BLOQUE 1: MBR, GPT Y ESTRUCTURA DE DISCO ---
   {
     number: 1,
     tema: 1,
+    objetivo: "202.2",
     text: "¿En qué sector del disco se encuentra el Master Boot Record (MBR) y cuál es su tamaño exacto?",
     options: [
       "En el último sector del disco; 1024 bytes",
@@ -16,6 +17,7 @@ const preguntasTema1 = [
   {
     number: 2,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuántos bytes exactamente del MBR de 512 bytes corresponden al código de arranque principal (Stage 1)?",
     options: [
       "446 bytes",
@@ -29,6 +31,7 @@ const preguntasTema1 = [
   {
     number: 3,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuántos bytes exactamente del MBR están reservados para la tabla de particiones primarias?",
     options: [
       "446 bytes",
@@ -42,6 +45,7 @@ const preguntasTema1 = [
   {
     number: 4,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuál es la firma mágica (magic bytes) al final de un MBR de 512 bytes que indica a la BIOS que el disco es arrancable?",
     options: [
       "0x8000",
@@ -55,6 +59,7 @@ const preguntasTema1 = [
   {
     number: 5,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuál es el número máximo de particiones PRIMARIAS que se pueden definir en un esquema MBR tradicional?",
     options: [
       "2",
@@ -68,6 +73,7 @@ const preguntasTema1 = [
   {
     number: 6,
     tema: 1,
+    objetivo: "202.2",
     text: "En un esquema GPT (GUID Partition Table), ¿cuántas particiones independientes se pueden crear por defecto sin necesidad de particiones extendidas?",
     options: [
       "4",
@@ -81,6 +87,7 @@ const preguntasTema1 = [
   {
     number: 7,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué estructura coloca GPT en el sector 0 para evitar que herramientas antiguas que no soportan GPT sobreescriban el disco creyendo que está sin particionar?",
     options: [
       "Protective MBR",
@@ -96,6 +103,7 @@ const preguntasTema1 = [
   {
     number: 8,
     tema: 1,
+    objetivo: "202.3",
     text: "En un entorno UEFI, ¿cuál es el sistema de archivos OBLIGATORIO que debe tener la partición de sistema EFI (ESP) para ser leída por el firmware?",
     options: [
       "ext4",
@@ -109,6 +117,7 @@ const preguntasTema1 = [
   {
     number: 9,
     tema: 1,
+    objetivo: "202.3",
     text: "¿En qué directorio se montan e instalan habitualmente las imágenes de arranque UEFI dentro de la jerarquía de Linux?",
     options: [
       "/boot/efi/",
@@ -122,6 +131,7 @@ const preguntasTema1 = [
   {
     number: 10,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué herramienta CLI de Linux permite modificar, crear y reordenar las entradas de arranque guardadas en la NVRAM de UEFI?",
     options: [
       "efibootmgr",
@@ -135,6 +145,7 @@ const preguntasTema1 = [
   {
     number: 11,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué requisito fundamental exige el mecanismo UEFI Secure Boot para permitir la ejecución de un bootloader o kernel?",
     options: [
       "Que esté almacenado en un disco SSD.",
@@ -148,6 +159,7 @@ const preguntasTema1 = [
   {
     number: 12,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Cómo se llama el pequeño cargador intermedio (bootloader Shim) firmado por Microsoft que utilizan distribuciones Linux para iniciar GRUB 2 con Secure Boot?",
     options: [
       "shim.efi",
@@ -163,6 +175,7 @@ const preguntasTema1 = [
   {
     number: 13,
     tema: 1,
+    objetivo: "202.2",
     text: "En GRUB Legacy, ¿a qué disco físico y partición corresponde exactamente la nomenclatura '(hd0,1)'?",
     options: [
       "Primer disco duro, primera partición.",
@@ -176,6 +189,7 @@ const preguntasTema1 = [
   {
     number: 14,
     tema: 1,
+    objetivo: "202.2",
     text: "En GRUB 2, ¿a qué disco físico y partición corresponde exactamente la nomenclatura '(hd0,1)' o 'hd0,msdos1'?",
     options: [
       "Primer disco duro, primera partición.",
@@ -189,6 +203,7 @@ const preguntasTema1 = [
   {
     number: 15,
     tema: 1,
+    objetivo: "202.2",
     text: "En GRUB Legacy, ¿a qué disco físico y partición corresponde la nomenclatura '(hd1,0)'?",
     options: [
       "Primer disco duro, primera partición.",
@@ -202,6 +217,7 @@ const preguntasTema1 = [
   {
     number: 16,
     tema: 1,
+    objetivo: "202.2",
     text: "En GRUB 2, ¿a qué disco físico y partición corresponde la nomenclatura '(hd1,1)'?",
     options: [
       "Primer disco duro, primera partición.",
@@ -215,6 +231,7 @@ const preguntasTema1 = [
   {
     number: 17,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuál es el archivo de configuración PRINCIPAL de GRUB Legacy que se editaba manualmente?",
     options: [
       "/boot/grub/grub.cfg",
@@ -228,6 +245,7 @@ const preguntasTema1 = [
   {
     number: 18,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuál es el archivo de configuración PRINCIPAL generado automáticamente que NO se debe editar manualmente en GRUB 2?",
     options: [
       "/boot/grub/grub.cfg",
@@ -241,6 +259,7 @@ const preguntasTema1 = [
   {
     number: 19,
     tema: 1,
+    objetivo: "202.2",
     text: "¿En qué archivo de texto plano el administrador modifica los parámetros globales de GRUB 2 (como el tiempo de espera o el kernel predeterminado)?",
     options: [
       "/boot/grub/grub.cfg",
@@ -254,6 +273,7 @@ const preguntasTema1 = [
   {
     number: 20,
     tema: 1,
+    objetivo: "202.2",
     text: "¿En qué directorio se almacenan los scripts en orden ejecutable (00_header, 10_linux, etc.) que utiliza `grub-mkconfig`?",
     options: [
       "/etc/grub.d/",
@@ -267,6 +287,7 @@ const preguntasTema1 = [
   {
     number: 21,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuál es el comando exacto para generar y guardar la nueva configuración de GRUB 2 en el destino correcto?",
     options: [
       "grub-install -o /boot/grub/grub.cfg",
@@ -280,6 +301,7 @@ const preguntasTema1 = [
   {
     number: 22,
     tema: 1,
+    objetivo: "202.2",
     text: "Si deseas instalar el código del cargador de arranque GRUB 2 en el MBR del primer disco SATA `/dev/sda`, ¿cuál es el comando correcto?",
     options: [
       "grub-install /dev/sda1",
@@ -293,6 +315,7 @@ const preguntasTema1 = [
   {
     number: 23,
     tema: 1,
+    objetivo: "202.2",
     text: "Si deseas instalar GRUB 2 especificando directamente la partición en lugar del MBR (no recomendado en MBR estándar), ¿qué comando usarías?",
     options: [
       "grub-install /dev/sda",
@@ -306,6 +329,7 @@ const preguntasTema1 = [
   {
     number: 24,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué variable de `/etc/default/grub` define el tiempo en segundos que el menú esperará antes de iniciar la entrada por defecto?",
     options: [
       "GRUB_TIMEOUT",
@@ -319,6 +343,7 @@ const preguntasTema1 = [
   {
     number: 25,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué comando de GRUB 2 permite seleccionar una entrada de arranque específica SOLO para el PRÓXIMO reinicio temporal?",
     options: [
       "grub-set-default",
@@ -334,6 +359,7 @@ const preguntasTema1 = [
   {
     number: 26,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué ejecutable o variante de la familia SYSLINUX se utiliza para arrancar sistemas desde imágenes o medios ópticos en formato ISO9660?",
     options: [
       "PXELINUX",
@@ -347,6 +373,7 @@ const preguntasTema1 = [
   {
     number: 27,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué variante de la familia SYSLINUX se emplea para arrancar clientes ligeros a través de la red local?",
     options: [
       "PXELINUX",
@@ -360,6 +387,7 @@ const preguntasTema1 = [
   {
     number: 28,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué variante de la familia SYSLINUX está diseñada específicamente para instalarse en sistemas de archivos nativos de Linux como ext2, ext3, ext4, Btrfs o XFS?",
     options: [
       "ISOLINUX",
@@ -373,6 +401,7 @@ const preguntasTema1 = [
   {
     number: 29,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué variante original de SYSLINUX se usaba históricamente para arrancar desde sistemas de archivos FAT (en disquetes o pendrives USB de bajo nivel)?",
     options: [
       "SYSLINUX (clásico)",
@@ -386,6 +415,7 @@ const preguntasTema1 = [
   {
     number: 30,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Cuál es el nombre predeterminado del archivo de configuración del cargador EXTLINUX?",
     options: [
       "extlinux.conf",
@@ -399,6 +429,7 @@ const preguntasTema1 = [
   {
     number: 31,
     tema: 1,
+    objetivo: "202.3",
     text: "En un servidor TFTP para PXELINUX, ¿cuál es el nombre del archivo binario del cargador principal que descarga el cliente?",
     options: [
       "pxelinux.0",
@@ -412,6 +443,7 @@ const preguntasTema1 = [
   {
     number: 32,
     tema: 1,
+    objetivo: "202.3",
     text: "En PXELINUX, ¿en qué subdirectorio dentro de la raíz TFTP se deben almacenar las configuraciones de arranque por cliente?",
     options: [
       "pxelinux.cfg/",
@@ -425,6 +457,7 @@ const preguntasTema1 = [
   {
     number: 33,
     tema: 1,
+    objetivo: "202.3",
     text: "Si PXELINUX no encuentra un archivo asignado a la MAC o IP en `pxelinux.cfg/`, ¿cuál es el nombre del archivo de configuración genérico final al que recurre?",
     options: [
       "default",
@@ -438,6 +471,7 @@ const preguntasTema1 = [
   {
     number: 34,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué dos servicios/protocolos de red son INDISPENSABLES en el servidor para que funcione el arranque PXE?",
     options: [
       "DHCP y TFTP",
@@ -451,6 +485,7 @@ const preguntasTema1 = [
   {
     number: 35,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué opción del servicio DHCP (Opción 67) indica al cliente PXE el nombre del archivo que debe solicitar por TFTP?",
     options: [
       "filename (o Bootfile-Name)",
@@ -464,6 +499,7 @@ const preguntasTema1 = [
   {
     number: 36,
     tema: 1,
+    objetivo: "202.3",
     text: "¿Qué opción del servicio DHCP (Opción 66) indica al cliente PXE la dirección IP del servidor TFTP?",
     options: [
       "next-server (o Server-Name)",
@@ -479,6 +515,7 @@ const preguntasTema1 = [
   {
     number: 37,
     tema: 1,
+    objetivo: "202.1",
     text: "En un sistema SysV init tradicional, ¿cuál es el primer proceso de espacio de usuario ejecutado por el Kernel y cuál es su PID?",
     options: [
       "init (o telinit); PID 1",
@@ -492,6 +529,7 @@ const preguntasTema1 = [
   {
     number: 38,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Cuál es el archivo de configuración central leído por el programa SysV `init` al arrancar el sistema?",
     options: [
       "/etc/inittab",
@@ -505,6 +543,7 @@ const preguntasTema1 = [
   {
     number: 39,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Cuál es el formato exacto de sintaxis por campos en cada línea del archivo `/etc/inittab`?",
     options: [
       "id:runlevels:action:process",
@@ -518,6 +557,7 @@ const preguntasTema1 = [
   {
     number: 40,
     tema: 1,
+    objetivo: "202.1",
     text: "En `/etc/inittab`, ¿qué acción especifica el runlevel predeterminado al que entrará el sistema tras el boot (ej: `id:3:initdefault:`)?",
     options: [
       "initdefault",
@@ -531,6 +571,7 @@ const preguntasTema1 = [
   {
     number: 41,
     tema: 1,
+    objetivo: "202.1",
     text: "En `/etc/inittab`, ¿qué acción indica a init que debe reejecutar un proceso automáticamente cada vez que este finalice o muera?",
     options: [
       "respawn",
@@ -544,6 +585,7 @@ const preguntasTema1 = [
   {
     number: 42,
     tema: 1,
+    objetivo: "202.1",
     text: "En `/etc/inittab`, ¿qué acción indica que un proceso debe ejecutarse UNA SOLA VEZ al entrar en el runlevel y esperar a que termine antes de continuar?",
     options: [
       "wait",
@@ -557,6 +599,7 @@ const preguntasTema1 = [
   {
     number: 43,
     tema: 1,
+    objetivo: "202.1",
     text: "En `/etc/inittab`, ¿qué acción indica que un proceso debe ejecutarse UNA SOLA VEZ al entrar en el runlevel SIN esperar a que termine?",
     options: [
       "once",
@@ -570,6 +613,7 @@ const preguntasTema1 = [
   {
     number: 44,
     tema: 1,
+    objetivo: "202.1",
     text: "En `/etc/inittab`, ¿qué acción indica la tarea de inicialización básica que se ejecuta ANTES que cualquier otra durante la fase de inicio?",
     options: [
       "sysinit",
@@ -583,6 +627,7 @@ const preguntasTema1 = [
   {
     number: 45,
     tema: 1,
+    objetivo: "202.1",
     text: "En `/etc/inittab`, ¿qué etiqueta de acción intercepta la combinación de teclas Ctrl+Alt+Supr?",
     options: [
       "ctrlaltdel",
@@ -598,6 +643,7 @@ const preguntasTema1 = [
   {
     number: 46,
     tema: 1,
+    objetivo: "202.1",
     text: "En SysV init, ¿a qué estado equivale el Runlevel 0?",
     options: [
       "Apagado del sistema (Power Off / Halt)",
@@ -611,6 +657,7 @@ const preguntasTema1 = [
   {
     number: 47,
     tema: 1,
+    objetivo: "202.1",
     text: "En SysV init, ¿a qué estado equivale el Runlevel 6?",
     options: [
       "Reinicio del sistema (Reboot)",
@@ -624,6 +671,7 @@ const preguntasTema1 = [
   {
     number: 48,
     tema: 1,
+    objetivo: "202.1",
     text: "En SysV init, ¿a qué estado está reservado el Runlevel 1 (o 'S' / 'single')?",
     options: [
       "Modo monousuario / rescate de mantenimiento sin red",
@@ -637,6 +685,7 @@ const preguntasTema1 = [
   {
     number: 49,
     tema: 1,
+    objetivo: "202.1",
     text: "En distribuciones de la familia Red Hat (CentOS/RHEL SysV), ¿a qué modo equivale el Runlevel 3?",
     options: [
       "Modo multiusuario en línea de comandos (texto) con red",
@@ -650,6 +699,7 @@ const preguntasTema1 = [
   {
     number: 50,
     tema: 1,
+    objetivo: "202.1",
     text: "En distribuciones de la familia Red Hat (CentOS/RHEL SysV), ¿a qué modo equivale el Runlevel 5?",
     options: [
       "Modo multiusuario gráfico (X11 / Display Manager)",
@@ -663,6 +713,7 @@ const preguntasTema1 = [
   {
     number: 51,
     tema: 1,
+    objetivo: "202.1",
     text: "En distribuciones basadas en Debian (SysV tradicional), ¿qué característica especial tienen los Runlevels 2, 3, 4 y 5?",
     options: [
       "Son completamente idénticos por defecto (entorno multiusuario).",
@@ -676,6 +727,7 @@ const preguntasTema1 = [
   {
     number: 52,
     tema: 1,
+    objetivo: "202.1",
     text: "Dentro del directorio `/etc/rc3.d/`, ¿qué indica la letra 'S' en el script `S20rsyslog` y cómo se procesa numéricamente?",
     options: [
       "Start (Iniciar); se ejecuta en orden numérico ascendente (de menor a mayor)",
@@ -689,6 +741,7 @@ const preguntasTema1 = [
   {
     number: 53,
     tema: 1,
+    objetivo: "202.1",
     text: "Dentro del directorio `/etc/rc3.d/`, ¿qué indica la letra 'K' en el script `K10apache2` y qué función cumple al cambiar a ese runlevel?",
     options: [
       "Kill/Stop (Detener el servicio); se procesa antes que los scripts 'S'",
@@ -702,6 +755,7 @@ const preguntasTema1 = [
   {
     number: 54,
     tema: 1,
+    objetivo: "202.1",
     text: "Al cambiar de nivel de ejecución en SysV init, ¿cuál es el orden estricto de ejecución entre scripts de tipo 'K' y 'S'?",
     options: [
       "Se ejecutan primero TODOS los scripts 'K' y luego TODOS los scripts 'S'.",
@@ -715,6 +769,7 @@ const preguntasTema1 = [
   {
     number: 55,
     tema: 1,
+    objetivo: "202.1",
     text: "¿En qué directorio residen los archivos o scripts originales de servicios SysV a los cuales apuntan los enlaces simbólicos de `/etc/rcX.d/`?",
     options: [
       "/etc/init.d/",
@@ -728,6 +783,7 @@ const preguntasTema1 = [
   {
     number: 56,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando CLI se utiliza en Red Hat (SysV) para habilitar o deshabilitar servicios en niveles de ejecución específicos?",
     options: [
       "chkconfig",
@@ -741,6 +797,7 @@ const preguntasTema1 = [
   {
     number: 57,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando CLI se utiliza en Debian (SysV) para crear o eliminar los enlaces simbólicos Sxx/Kxx en los directorios `/etc/rcX.d/`?",
     options: [
       "update-rc.d",
@@ -754,6 +811,7 @@ const preguntasTema1 = [
   {
     number: 58,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando se usa en SysV init para cambiar inmediatamente al nivel de ejecución 3 en tiempo de ejecución?",
     options: [
       "init 3 (o telinit 3)",
@@ -767,6 +825,7 @@ const preguntasTema1 = [
   {
     number: 59,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando muestra el nivel de ejecución previo y el actual en SysV init?",
     options: [
       "runlevel",
@@ -782,6 +841,7 @@ const preguntasTema1 = [
   {
     number: 60,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué sistema de inicialización basado en EVENTOS fue creado por Canonical/Ubuntu para sustituir a SysV antes de adoptar systemd?",
     options: [
       "Upstart",
@@ -795,6 +855,7 @@ const preguntasTema1 = [
   {
     number: 61,
     tema: 1,
+    objetivo: "202.1",
     text: "¿En qué directorio almacena Upstart sus archivos de configuración de tareas y servicios (jobs con extensión `.conf`)?",
     options: [
       "/etc/init/",
@@ -808,6 +869,7 @@ const preguntasTema1 = [
   {
     number: 62,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Cuál es la sintaxis de comando utilizada en Upstart para consultar el estado de un trabajo llamado 'networking'?",
     options: [
       "status networking",
@@ -823,6 +885,7 @@ const preguntasTema1 = [
   {
     number: 63,
     tema: 1,
+    objetivo: "202.1",
     text: "En systemd, ¿a qué target equivale directamente el antiguo Runlevel 0 (Apagado)?",
     options: [
       "poweroff.target",
@@ -836,6 +899,7 @@ const preguntasTema1 = [
   {
     number: 64,
     tema: 1,
+    objetivo: "202.1",
     text: "En systemd, ¿a qué target equivale directamente el antiguo Runlevel 1 (Monousuario)?",
     options: [
       "rescue.target",
@@ -849,6 +913,7 @@ const preguntasTema1 = [
   {
     number: 65,
     tema: 1,
+    objetivo: "202.1",
     text: "En systemd, ¿a qué target equivale directamente el antiguo Runlevel 3 (Multiusuario en consola de texto con red)?",
     options: [
       "multi-user.target",
@@ -862,6 +927,7 @@ const preguntasTema1 = [
   {
     number: 66,
     tema: 1,
+    objetivo: "202.1",
     text: "En systemd, ¿a qué target equivale directamente el antiguo Runlevel 5 (Multiusuario gráfico)?",
     options: [
       "graphical.target",
@@ -875,6 +941,7 @@ const preguntasTema1 = [
   {
     number: 67,
     tema: 1,
+    objetivo: "202.1",
     text: "En systemd, ¿a qué target equivale directamente el antiguo Runlevel 6 (Reinicio)?",
     options: [
       "reboot.target",
@@ -888,6 +955,7 @@ const preguntasTema1 = [
   {
     number: 68,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando de systemd cambia el target activo INMEDIATAMENTE en tiempo de ejecución sin alterar el inicio predeterminado del sistema?",
     options: [
       "systemctl isolate <target>",
@@ -901,6 +969,7 @@ const preguntasTema1 = [
   {
     number: 69,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando de systemd fija PERMANENTEMENTE el target que se cargará por defecto en los siguientes arranques?",
     options: [
       "systemctl set-default <target>",
@@ -914,6 +983,7 @@ const preguntasTema1 = [
   {
     number: 70,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando muestra el target configurado actualmente por defecto en systemd?",
     options: [
       "systemctl get-default",
@@ -927,6 +997,7 @@ const preguntasTema1 = [
   {
     number: 71,
     tema: 1,
+    objetivo: "202.1",
     text: "¿En qué directorio con MÁXIMA PRIORIDAD coloca el administrador sus archivos de unidad (units) de systemd modificados?",
     options: [
       "/etc/systemd/system/",
@@ -940,6 +1011,7 @@ const preguntasTema1 = [
   {
     number: 72,
     tema: 1,
+    objetivo: "202.1",
     text: "¿En qué directorio se almacenan las unidades de systemd instaladas por los paquetes del sistema operativo (distribución)?",
     options: [
       "/lib/systemd/system/ (o /usr/lib/systemd/system/)",
@@ -953,6 +1025,7 @@ const preguntasTema1 = [
   {
     number: 73,
     tema: 1,
+    objetivo: "202.1",
     text: "Si creas o editas una unidad en `/etc/systemd/system/`, ¿qué comando debes ejecutar para que el demonio systemd recargue sus archivos de configuración?",
     options: [
       "systemctl daemon-reload",
@@ -966,6 +1039,7 @@ const preguntasTema1 = [
   {
     number: 74,
     tema: 1,
+    objetivo: "202.1",
     text: "En la sección `[Unit]` de systemd, ¿qué directiva expresa una dependencia DÉBIL u OPCIONAL (si falla, la unidad principal continúa)?",
     options: [
       "Wants=",
@@ -979,6 +1053,7 @@ const preguntasTema1 = [
   {
     number: 75,
     tema: 1,
+    objetivo: "202.1",
     text: "En la sección `[Unit]` de systemd, ¿qué directiva expresa una dependencia FUERTE u OBLIGATORIA (si la unidad requerida falla, la unidad actual también falla)?",
     options: [
       "Requires=",
@@ -992,6 +1067,7 @@ const preguntasTema1 = [
   {
     number: 76,
     tema: 1,
+    objetivo: "202.1",
     text: "En systemd, ¿qué función cumple la directiva `After=` en la sección `[Unit]`?",
     options: [
       "Establece ÚNICAMENTE el orden de ejecución (se inicia después de la unidad especificada), sin imponer dependencia.",
@@ -1005,6 +1081,7 @@ const preguntasTema1 = [
   {
     number: 77,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando de systemd deshabilita por completo una unidad enlazándola a `/dev/null` para evitar que sea iniciada manualmente o por otra dependencia?",
     options: [
       "systemctl mask <unidad>",
@@ -1018,6 +1095,7 @@ const preguntasTema1 = [
   {
     number: 78,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando revierte el efecto de `systemctl mask`?",
     options: [
       "systemctl unmask <unidad>",
@@ -1031,6 +1109,7 @@ const preguntasTema1 = [
   {
     number: 79,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando de systemd analiza y desglose el tiempo consumido por cada servicio durante el boot para identificar cuellos de botella?",
     options: [
       "systemd-analyze blame",
@@ -1044,6 +1123,7 @@ const preguntasTema1 = [
   {
     number: 80,
     tema: 1,
+    objetivo: "202.1",
     text: "¿Qué comando de systemd permite visualizar el árbol jerárquico de dependencias cargadas por un objetivo?",
     options: [
       "systemctl list-dependencies",
@@ -1059,6 +1139,7 @@ const preguntasTema1 = [
   {
     number: 81,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuál es el propósito principal del archivo/imagen `initramfs` cargado en RAM durante el arranque?",
     options: [
       "Proporcionar los controladores y módulos de almacenamiento necesarios para poder montar el sistema de archivos raíz definitivo ('/').",
@@ -1072,6 +1153,7 @@ const preguntasTema1 = [
   {
     number: 82,
     tema: 1,
+    objetivo: "202.2",
     text: "Internamente, ¿qué formato de archivo de empaquetado/archivo utiliza una imagen `initramfs`?",
     options: [
       "cpio (comprimido habitualmente con gzip, xz o lz4)",
@@ -1085,6 +1167,7 @@ const preguntasTema1 = [
   {
     number: 83,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué comando se utiliza en sistemas Debian/Ubuntu para regenerar las imágenes initramfs activas?",
     options: [
       "update-initramfs -u",
@@ -1098,6 +1181,7 @@ const preguntasTema1 = [
   {
     number: 84,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué herramienta es el estándar en distribuciones de la familia Red Hat / Fedora para generar la imagen initramfs?",
     options: [
       "dracut",
@@ -1113,6 +1197,7 @@ const preguntasTema1 = [
   {
     number: 85,
     tema: 1,
+    objetivo: "202.2",
     text: "Al pasar la opción `init=/bin/bash` en la línea del Kernel en GRUB, ¿qué acción realiza el sistema al arrancar?",
     options: [
       "Omitir el inicio de init/systemd y lanzar una shell bash directa con permisos de root como PID 1.",
@@ -1126,6 +1211,7 @@ const preguntasTema1 = [
   {
     number: 86,
     tema: 1,
+    objetivo: "202.2",
     text: "Al arrancar con `init=/bin/bash`, el sistema de archivos raíz ('/') se monta por seguridad en modo de solo lectura. ¿Qué comando debes ejecutar para cambiarlo a lectura/escritura?",
     options: [
       "mount -o remount,rw /",
@@ -1139,6 +1225,7 @@ const preguntasTema1 = [
   {
     number: 87,
     tema: 1,
+    objetivo: "202.2",
     text: "Si modificas `/etc/shadow` desde un entorno de rescate en un sistema con SELinux activo, ¿qué archivo debes crear en `/` para forzar el re-etiquetado de seguridad en el próximo reinicio normal?",
     options: [
       "/.autorelabel",
@@ -1152,6 +1239,7 @@ const preguntasTema1 = [
   {
     number: 88,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué parámetro enviado al Kernel en GRUB permite desactivar SELinux por completo durante el proceso de inicio?",
     options: [
       "selinux=0",
@@ -1165,6 +1253,7 @@ const preguntasTema1 = [
   {
     number: 89,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué parámetro enviado al Kernel en GRUB en un sistema con systemd fuerza el arranque en el modo de emergencia estricto?",
     options: [
       "systemd.unit=emergency.target",
@@ -1178,6 +1267,7 @@ const preguntasTema1 = [
   {
     number: 90,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué parámetro enviado al Kernel en GRUB en un sistema con systemd fuerza el arranque en el modo de rescate / monousuario?",
     options: [
       "systemd.unit=rescue.target",
@@ -1191,6 +1281,7 @@ const preguntasTema1 = [
   {
     number: 91,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Cuál es la diferencia técnica fundamental entre `rescue.target` y `emergency.target` en systemd?",
     options: [
       "`rescue.target` intenta montar los sistemas de archivos de `/etc/fstab`; `emergency.target` no procesa fstab y monta la raíz en solo lectura.",
@@ -1204,6 +1295,7 @@ const preguntasTema1 = [
   {
     number: 92,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué comando consulta el búfer circular de mensajes del Kernel desde la fase inicial de encendido?",
     options: [
       "dmesg",
@@ -1217,6 +1309,7 @@ const preguntasTema1 = [
   {
     number: 93,
     tema: 1,
+    objetivo: "202.2",
     text: "En systemd, ¿qué comando muestra los registros de log pertenecientes ÚNICAMENTE al arranque (boot) actual del sistema?",
     options: [
       "journalctl -b 0 (o journalctl -b)",
@@ -1230,6 +1323,7 @@ const preguntasTema1 = [
   {
     number: 94,
     tema: 1,
+    objetivo: "202.2",
     text: "En systemd, ¿qué comando muestra los registros de log del arranque ANTERIOR al actual?",
     options: [
       "journalctl -b -1",
@@ -1243,6 +1337,7 @@ const preguntasTema1 = [
   {
     number: 95,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué parámetro en `/etc/systemd/journald.conf` configura el almacenamiento persistente de los logs en disco (`/var/log/journal/`)?",
     options: [
       "Storage=persistent",
@@ -1256,6 +1351,7 @@ const preguntasTema1 = [
   {
     number: 96,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué parámetro de la línea de comandos del Kernel le indica a Linux qué partición o UUID debe usarse como sistema de archivos raíz?",
     options: [
       "root=",
@@ -1269,6 +1365,7 @@ const preguntasTema1 = [
   {
     number: 97,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué parámetro de arranque del Kernel redirige la consola de mensajes de salida a un puerto serie físico en `ttyS0`?",
     options: [
       "console=ttyS0,115200",
@@ -1282,6 +1379,7 @@ const preguntasTema1 = [
   {
     number: 98,
     tema: 1,
+    objetivo: "202.2",
     text: "En el intérprete interactivo CLI de GRUB 2, ¿cuál es el orden sintáctico para cargar manualmente el Kernel, el initramfs e iniciar la sesión?",
     options: [
       "1. linux /vmlinuz root=...  2. initrd /initrd.img  3. boot",
@@ -1295,6 +1393,7 @@ const preguntasTema1 = [
   {
     number: 99,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué herramienta te permite verificar la consistencia de inodos y reparar un sistema de archivos ext4 desmontado antes de montar la raíz?",
     options: [
       "fsck /dev/sda1",
@@ -1308,6 +1407,7 @@ const preguntasTema1 = [
   {
     number: 100,
     tema: 1,
+    objetivo: "202.2",
     text: "¿Qué comando envía una notificación broadcast a todas las terminales abiertas y programa el apagado/reinicio del sistema en 5 minutos?",
     options: [
       "shutdown -r +5 \"Mensaje de aviso\"",
@@ -1318,4 +1418,4 @@ const preguntasTema1 = [
     correct: 0,
     justification: "`shutdown -r +5 \"mensaje\"` envía el broadcast y programa el reinicio."
   }
-];
+]);
