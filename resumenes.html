@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apuntes LPIC-2 (ASORC)</title>
+
+    <script src="preguntas/index.js"></script>
+    <script src="resumenes/index.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --primary-dark: #5a67d8;
+            --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --progress-gradient: linear-gradient(90deg, #10b981 0%, #06d6a0 100%);
+            --container-bg: #ffffff;
+            --text-color: #333333;
+            --muted-text: #666666;
+            --border-color: #e9ecef;
+            --light-bg: #f8f9fa;
+            --code-bg: #2d3748;
+            --code-text: #a7f3d0;
+            --inline-code-bg: #edf2f7;
+            --inline-code-text: #6b21a8;
+            --success-color: #28a745;
+            --success-bg: #d4edda;
+            --danger-color: #dc3545;
+            --warning-color: #e67e22;
+            --clave-bg: #e8edff;
+            --clave-border: #667eea;
+            --aviso-bg: #fff3cd;
+            --aviso-border: #e6a700;
+            --aviso-text: #6b4e00;
+            --selected-bg: #e3f2fd;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #a855f7;
+            --primary-dark: #9333ea;
+            --background-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --progress-gradient: linear-gradient(90deg, #06d6a0 0%, #00f5ff 100%);
+            --container-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --muted-text: #94a3b8;
+            --border-color: #334155;
+            --light-bg: #273449;
+            --code-bg: #0f172a;
+            --code-text: #a7f3d0;
+            --inline-code-bg: #0f172a;
+            --inline-code-text: #d8b4fe;
+            --success-color: #10b981;
+            --success-bg: #064e3b;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --clave-bg: #2e1f4d;
+            --clave-border: #a855f7;
+            --aviso-bg: #3b2f12;
+            --aviso-border: #f59e0b;
+            --aviso-text: #fde68a;
+            --selected-bg: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.65;
+            color: var(--text-color);
+            background: var(--background-gradient);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--background-gradient);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 { font-size: 2em; margin-bottom: 6px; }
+
+        .header-btn {
+            position: absolute;
+            top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .header-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.05); }
+        .theme-toggle { left: 30px; }
+        .tests-link { right: 30px; }
+
+        .layout { display: grid; grid-template-columns: 290px 1fr; min-height: 70vh; }
+
+        /* ---------- Barra lateral ---------- */
+        .sidebar {
+            background: var(--light-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 20px 16px;
+        }
+
+        .sidebar-inner { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+
+        .search {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--container-bg);
+            color: var(--text-color);
+            font-size: 0.95em;
+            margin-bottom: 16px;
+        }
+
+        .search:focus { outline: none; border-color: var(--primary-color); }
+
+        .exam-title { font-weight: bold; color: var(--primary-color); margin: 14px 0 8px; font-size: 0.95em; }
+
+        .tema-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            color: var(--text-color);
+            font: inherit;
+            font-size: 0.92em;
+        }
+
+        .tema-link:hover { background: var(--container-bg); }
+        .tema-link.active { background: var(--container-bg); border-color: var(--primary-color); font-weight: 600; }
+        .tema-link.missing { opacity: 0.45; }
+        .tema-link .meta { display: block; font-size: 0.78em; color: var(--muted-text); font-weight: normal; }
+        .mini-bar { height: 4px; background: var(--border-color); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+        .mini-bar > div { height: 100%; background: var(--progress-gradient); }
+
+        .search-results { margin-bottom: 10px; }
+        .search-result {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            color: var(--text-color);
+            font: inherit;
+            font-size: 0.85em;
+        }
+
+        .search-result:hover { border-color: var(--primary-color); }
+        .search-result small { display: block; color: var(--muted-text); }
+        mark { background: #fde047; color: #111; border-radius: 2px; }
+
+        /* ---------- Contenido ---------- */
+        .content { padding: 30px 36px; min-width: 0; }
+
+        .tema-head h2 { font-size: 1.7em; margin-bottom: 4px; }
+        .tema-head .en { color: var(--muted-text); font-style: italic; margin-bottom: 12px; }
+        .intro { font-size: 1.05em; margin-bottom: 14px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .chip {
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 3px 10px;
+            font-size: 0.82em;
+            background: var(--light-bg);
+        }
+
+        .chip b { color: var(--primary-color); }
+
+        .head-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.92em;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-secondary:hover { background: #5a6268; }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 10px 16px;
+            cursor: pointer;
+            color: var(--muted-text);
+            font: inherit;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .tab .count { font-size: 0.8em; opacity: 0.8; }
+
+        .toc {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 26px;
+            columns: 2;
+            column-gap: 30px;
+        }
+
+        .toc a { display: block; color: var(--text-color); text-decoration: none; font-size: 0.9em; padding: 2px 0; break-inside: avoid; }
+        .toc a:hover { color: var(--primary-color); }
+        .toc a.done { color: var(--muted-text); text-decoration: line-through; }
+
+        .seccion {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            scroll-margin-top: 16px;
+        }
+
+        .seccion.done { border-color: var(--success-color); }
+
+        .seccion-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .seccion-head h3 { font-size: 1.2em; }
+        .obj-tag { font-size: 0.75em; color: var(--primary-color); border: 1px solid var(--primary-color); border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+
+        .done-toggle { display: flex; align-items: center; gap: 6px; font-size: 0.82em; color: var(--muted-text); cursor: pointer; white-space: nowrap; }
+        .done-toggle input { width: 16px; height: 16px; accent-color: var(--success-color); }
+
+        .seccion p { margin-bottom: 10px; }
+        .seccion ul { margin: 0 0 12px 22px; }
+        .seccion li { margin-bottom: 4px; }
+
+        .code-block {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+            font-size: 0.86em;
+            margin: 10px 0 14px;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+
+        code.inline {
+            background: var(--inline-code-bg);
+            color: var(--inline-code-text);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+            font-size: 0.9em;
+            word-break: break-word;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+        table.data { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        table.data th, table.data td { border: 1px solid var(--border-color); padding: 7px 10px; text-align: left; vertical-align: top; }
+        table.data th { background: var(--light-bg); color: var(--primary-color); }
+        table.data td:first-child { white-space: nowrap; }
+        table.wide td:first-child { white-space: normal; }
+
+        .callout { border-left: 4px solid; border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; }
+        .callout.clave { background: var(--clave-bg); border-color: var(--clave-border); }
+        .callout.aviso { background: var(--aviso-bg); border-color: var(--aviso-border); color: var(--aviso-text); }
+        .callout b { display: block; font-size: 0.8em; letter-spacing: 0.5px; margin-bottom: 2px; }
+
+        .filter { width: 100%; max-width: 400px; padding: 9px 12px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--container-bg); color: var(--text-color); margin-bottom: 14px; }
+
+        .trampas li { margin-bottom: 10px; padding-left: 4px; }
+
+        .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            background: var(--light-bg);
+            min-height: 110px;
+            transition: border-color 0.2s ease;
+        }
+
+        .card:hover { border-color: var(--primary-color); }
+        .card .q { font-weight: 600; }
+        .card .a { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); display: none; }
+        .card.open { border-color: var(--success-color); }
+        .card.open .a { display: block; }
+        .card .tap { font-size: 0.78em; color: var(--muted-text); margin-top: 8px; }
+        .card.open .tap { display: none; }
+
+        .empty { text-align: center; padding: 60px 20px; color: var(--muted-text); }
+        .hidden { display: none !important; }
+
+        .footer {
+            padding: 15px 25px;
+            background: var(--light-bg);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--muted-text);
+        }
+
+        .mobile-select { display: none; }
+
+        @media (max-width: 900px) {
+            body { padding: 0; }
+            .container { border-radius: 0; }
+            .header { padding: 20px 16px; }
+            .header h1 { font-size: 1.5em; }
+            .header-btn { position: static; display: inline-block; margin: 0 4px 10px; }
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { border-right: none; border-bottom: 1px solid var(--border-color); padding: 14px 16px; }
+            .sidebar-inner { position: static; max-height: none; }
+            .tema-list { display: none; }
+            .mobile-select { display: block; width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--container-bg); color: var(--text-color); font-size: 1em; }
+            .search { margin-bottom: 10px; }
+            .content { padding: 20px 16px; }
+            .toc { columns: 1; }
+            .seccion { padding: 16px; }
+            .seccion-head { flex-direction: column; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .sidebar, .header-btn, .tabs, .head-actions, .done-toggle, .footer { display: none !important; }
+            .layout { grid-template-columns: 1fr; }
+            .seccion { break-inside: avoid; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="header-btn theme-toggle" onclick="toggleTheme()" id="theme-toggle">🌙 Modo Oscuro</button>
+            <a class="header-btn tests-link" href="index.html">📝 Ir a los tests</a>
+            <h1>📖 Apuntes LPIC-2</h1>
+            <p>ASORC - Resúmenes por tema para estudiar los exámenes 201 y 202</p>
+        </div>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="sidebar-inner">
+                    <input type="search" class="search" id="search" placeholder="🔎 Buscar en todos los apuntes…" autocomplete="off">
+                    <div class="search-results" id="search-results"></div>
+                    <select class="mobile-select" id="mobile-select" aria-label="Elegir tema"></select>
+                    <div class="tema-list" id="tema-list"></div>
+                </div>
+            </aside>
+
+            <main class="content" id="content">
+                <div class="empty">Cargando apuntes…</div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            Apuntes elaborados a partir de los objetivos oficiales de LPIC-2 v4.5, los resúmenes de la asignatura y la
+            guía de estudio, con ayuda de <strong>Inteligencia Artificial</strong>. Pueden contener alguna imprecisión:
+            ante la duda, consulta la documentación (<code class="inline">man</code>) o el material del profesor.
+        </footer>
+    </div>
+
+    <script>
+        const PROGRESO_KEY = 'lpic2-apuntes-estudiado';
+        const estado = { tema: null, tab: 'teoria' };
+
+        // ---------------- Utilidades ----------------
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function inline(text) {
+            return escapeHtml(text).replace(/`([^`\n]+)`/g, '<code class="inline">$1</code>').replace(/\n/g, '<br>');
+        }
+
+        function leerProgreso() {
+            try { return JSON.parse(localStorage.getItem(PROGRESO_KEY)) || {}; } catch (e) { return {}; }
+        }
+
+        function guardarProgreso(p) {
+            try { localStorage.setItem(PROGRESO_KEY, JSON.stringify(p)); } catch (e) { }
+        }
+
+        function progresoTema(id) {
+            const r = RESUMENES[id];
+            if (!r) return null;
+            const p = leerProgreso();
+            const total = r.secciones.length;
+            const hechas = r.secciones.filter((_, i) => p[`${id}-${i}`]).length;
+            return { hechas, total, pct: total ? Math.round(hechas * 100 / total) : 0 };
+        }
+
+        // ---------------- Tema claro/oscuro ----------------
+        function aplicarTema(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            document.getElementById('theme-toggle').textContent = t === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+        }
+
+        function toggleTheme() {
+            const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            aplicarTema(t);
+            try { localStorage.setItem('theme', t); } catch (e) { }
+        }
+
+        function initializeTheme() {
+            let t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) { }
+            if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            aplicarTema(t);
+        }
+
+        // ---------------- Barra lateral ----------------
+        function renderSidebar() {
+            const list = document.getElementById('tema-list');
+            const sel = document.getElementById('mobile-select');
+            list.innerHTML = '';
+            sel.innerHTML = '';
+            [201, 202].forEach(ex => {
+                const h = document.createElement('div');
+                h.className = 'exam-title';
+                h.textContent = `Examen ${ex}`;
+                list.appendChild(h);
+                const group = document.createElement('optgroup');
+                group.label = `Examen ${ex}`;
+                TEMAS.filter(t => t.examen === ex).forEach(t => {
+                    const pr = progresoTema(t.id);
+                    const b = document.createElement('button');
+                    b.className = 'tema-link' + (t.id === estado.tema ? ' active' : '') + (pr ? '' : ' missing');
+                    b.innerHTML = `${t.id}. ${escapeHtml(t.nombre)}
+                        <span class="meta">${pr ? `${pr.hechas}/${pr.total} secciones estudiadas` : 'Próximamente'}</span>
+                        ${pr ? `<div class="mini-bar"><div style="width:${pr.pct}%"></div></div>` : ''}`;
+                    b.onclick = () => irA(t.id);
+                    list.appendChild(b);
+                    const o = document.createElement('option');
+                    o.value = t.id;
+                    o.textContent = `Tema ${t.id}: ${t.nombre}${pr ? ` (${pr.pct}%)` : ''}`;
+                    if (t.id === estado.tema) o.selected = true;
+                    group.appendChild(o);
+                });
+                sel.appendChild(group);
+            });
+        }
+
+        // ---------------- Navegación ----------------
+        function irA(temaId, tab, ancla) {
+            estado.tema = temaId;
+            estado.tab = tab || 'teoria';
+            history.replaceState(null, '', `#tema-${temaId}${ancla ? '-' + ancla : ''}`);
+            renderSidebar();
+            renderTema();
+            if (ancla !== undefined) {
+                const el = document.getElementById(`sec-${ancla}`);
+                if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 30);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ---------------- Render del tema ----------------
+        function renderBloque(b) {
+            if (typeof b === 'string') return `<p>${inline(b)}</p>`;
+            if (b.lista) return `<ul>${b.lista.map(x => `<li>${inline(x)}</li>`).join('')}</ul>`;
+            if (b.codigo) return `<pre class="code-block">${escapeHtml(b.codigo)}</pre>`;
+            if (b.tabla) {
+                const cab = b.tabla.cabecera.map(c => `<th>${inline(c)}</th>`).join('');
+                const filas = b.tabla.filas.map(f => `<tr>${f.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('');
+                return `<div class="table-wrap"><table class="data wide"><tr>${cab}</tr>${filas}</table></div>`;
+            }
+            if (b.clave) return `<div class="callout clave"><b>🎯 CLAVE DE EXAMEN</b>${inline(b.clave)}</div>`;
+            if (b.aviso) return `<div class="callout aviso"><b>⚠️ OJO</b>${inline(b.aviso)}</div>`;
+            return '';
+        }
+
+        function renderTema() {
+            const cont = document.getElementById('content');
+            const t = TEMAS.find(x => x.id === estado.tema);
+            const r = RESUMENES[estado.tema];
+            const pesoTema = t.objetivos.reduce((s, o) => s + o.peso, 0);
+
+            let html = `<div class="tema-head">
+                <h2>Tema ${t.id}: ${escapeHtml(t.nombre)}</h2>
+                <div class="en">${escapeHtml(t.en)} · Examen ${t.examen} · ≈${pesoTema} preguntas de 60</div>
+            </div>
+            <div class="chips">${t.objetivos.map(o => `<span class="chip"><b>${o.id}</b> ${escapeHtml(o.nombre)} · peso ${o.peso}</span>`).join('')}</div>`;
+
+            if (!r) {
+                cont.innerHTML = html + `<div class="empty">Los apuntes de este tema todavía no están disponibles.</div>`;
+                return;
+            }
+
+            const tabs = [
+                ['teoria', '📘 Teoría', r.secciones.length],
+                ['comandos', '⌨️ Comandos', (r.comandos || []).length],
+                ['ficheros', '📁 Ficheros', (r.ficheros || []).length],
+                ['trampas', '⚠️ Trampas', (r.trampas || []).length],
+                ['repaso', '🃏 Repaso', (r.repaso || []).length]
+            ];
+
+            html += `<p class="intro">${inline(r.intro || '')}</p>
+            <div class="head-actions">
+                <a class="btn btn-primary" href="index.html?tema=${t.id}">📝 Hacer test de este tema</a>
+                <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            </div>
+            <div class="tabs">${tabs.map(([id, label, n]) =>
+                `<button class="tab ${estado.tab === id ? 'active' : ''}" data-tab="${id}">${label} <span class="count">(${n})</span></button>`).join('')}</div>
+            <div id="tab-body"></div>`;
+            cont.innerHTML = html;
+            cont.querySelectorAll('.tab').forEach(b => b.onclick = () => { estado.tab = b.dataset.tab; renderTema(); });
+            renderTab(r, t);
+        }
+
+        function renderTab(r, t) {
+            const body = document.getElementById('tab-body');
+            const prog = leerProgreso();
+
+            if (estado.tab === 'teoria') {
+                const toc = r.secciones.map((s, i) =>
+                    `<a href="#tema-${t.id}-${i}" data-sec="${i}" class="${prog[`${t.id}-${i}`] ? 'done' : ''}">${i + 1}. ${escapeHtml(s.titulo)}</a>`).join('');
+                const secs = r.secciones.map((s, i) => {
+                    const hecho = !!prog[`${t.id}-${i}`];
+                    return `<section class="seccion ${hecho ? 'done' : ''}" id="sec-${i}">
+                        <div class="seccion-head">
+                            <h3>${i + 1}. ${escapeHtml(s.titulo)}${s.objetivo ? `<span class="obj-tag">${s.objetivo}</span>` : ''}</h3>
+                            <label class="done-toggle"><input type="checkbox" data-sec="${i}" ${hecho ? 'checked' : ''}> Estudiado</label>
+                        </div>
+                        ${(s.bloques || []).map(renderBloque).join('')}
+                    </section>`;
+                }).join('');
+                body.innerHTML = `<nav class="toc">${toc}</nav>${secs}`;
+                body.querySelectorAll('.toc a').forEach(a => a.onclick = e => {
+                    e.preventDefault();
+                    const i = a.dataset.sec;
+                    history.replaceState(null, '', `#tema-${t.id}-${i}`);
+                    document.getElementById(`sec-${i}`).scrollIntoView({ behavior: 'smooth' });
+                });
+                body.querySelectorAll('.done-toggle input').forEach(cb => cb.onchange = () => {
+                    const p = leerProgreso();
+                    const key = `${t.id}-${cb.dataset.sec}`;
+                    if (cb.checked) p[key] = 1; else delete p[key];
+                    guardarProgreso(p);
+                    cb.closest('.seccion').classList.toggle('done', cb.checked);
+                    body.querySelector(`.toc a[data-sec="${cb.dataset.sec}"]`).classList.toggle('done', cb.checked);
+                    renderSidebar();
+                });
+            } else if (estado.tab === 'comandos' || estado.tab === 'ficheros') {
+                const datos = estado.tab === 'comandos' ? r.comandos || [] : r.ficheros || [];
+                const cab = estado.tab === 'comandos' ? ['Comando', 'Para qué sirve'] : ['Fichero / ruta', 'Descripción'];
+                body.innerHTML = `<input class="filter" id="filter" placeholder="Filtrar…" autocomplete="off">
+                    <div class="table-wrap"><table class="data" id="tabla"><tr><th>${cab[0]}</th><th>${cab[1]}</th></tr>
+                    ${datos.map(([a, b]) => `<tr><td><code class="inline">${escapeHtml(a)}</code></td><td>${inline(b)}</td></tr>`).join('')}</table></div>`;
+                document.getElementById('filter').oninput = e => {
+                    const q = e.target.value.toLowerCase();
+                    document.querySelectorAll('#tabla tr').forEach((tr, i) => {
+                        if (i === 0) return;
+                        tr.classList.toggle('hidden', !tr.textContent.toLowerCase().includes(q));
+                    });
+                };
+            } else if (estado.tab === 'trampas') {
+                body.innerHTML = `<ol class="trampas" style="margin-left:22px">${(r.trampas || []).map(x => `<li>${inline(x)}</li>`).join('')}</ol>`;
+            } else if (estado.tab === 'repaso') {
+                body.innerHTML = `<p style="margin-bottom:14px;color:var(--muted-text)">Piensa la respuesta y pulsa la tarjeta para comprobarla.
+                    <button class="btn btn-secondary" style="margin-left:10px;padding:6px 12px" id="shuffle">🔀 Barajar</button>
+                    <button class="btn btn-secondary" style="padding:6px 12px" id="flip-all">👁️ Mostrar todas</button></p>
+                    <div class="cards" id="cards"></div>`;
+                const pintar = lista => {
+                    document.getElementById('cards').innerHTML = lista.map(([q, a]) =>
+                        `<div class="card"><div class="q">${inline(q)}</div><div class="a">${inline(a)}</div><div class="tap">Pulsa para ver la respuesta</div></div>`).join('');
+                    document.querySelectorAll('.card').forEach(c => c.onclick = () => c.classList.toggle('open'));
+                };
+                pintar(r.repaso || []);
+                document.getElementById('shuffle').onclick = () => {
+                    const a = [...(r.repaso || [])];
+                    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+                    pintar(a);
+                };
+                document.getElementById('flip-all').onclick = () => {
+                    const cards = document.querySelectorAll('.card');
+                    const abrir = [...cards].some(c => !c.classList.contains('open'));
+                    cards.forEach(c => c.classList.toggle('open', abrir));
+                };
+            }
+        }
+
+        // ---------------- Buscador ----------------
+        function textoBloque(b) {
+            if (typeof b === 'string') return b;
+            if (b.lista) return b.lista.join(' ');
+            if (b.codigo) return b.codigo;
+            if (b.tabla) return b.tabla.cabecera.join(' ') + ' ' + b.tabla.filas.map(f => f.join(' ')).join(' ');
+            return b.clave || b.aviso || '';
+        }
+
+        let indice = [];
+        function construirIndice() {
+            indice = [];
+            Object.keys(RESUMENES).forEach(k => {
+                const id = Number(k);
+                const r = RESUMENES[id];
+                r.secciones.forEach((s, i) => indice.push({ id, tab: 'teoria', sec: i, titulo: s.titulo, texto: s.titulo + ' ' + (s.bloques || []).map(textoBloque).join(' ') }));
+                (r.comandos || []).forEach(([a, b]) => indice.push({ id, tab: 'comandos', titulo: a, texto: a + ' ' + b }));
+                (r.ficheros || []).forEach(([a, b]) => indice.push({ id, tab: 'ficheros', titulo: a, texto: a + ' ' + b }));
+            });
+        }
+
+        function buscar(q) {
+            const res = document.getElementById('search-results');
+            q = q.trim().toLowerCase();
+            if (q.length < 2) { res.innerHTML = ''; return; }
+            const hits = indice.filter(x => x.texto.toLowerCase().includes(q)).slice(0, 25);
+            if (!hits.length) { res.innerHTML = '<small style="color:var(--muted-text)">Sin resultados</small>'; return; }
+            const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+            res.innerHTML = hits.map((h, n) => {
+                const pos = h.texto.toLowerCase().indexOf(q);
+                const trozo = h.texto.slice(Math.max(0, pos - 40), pos + 60).replace(/`/g, '');
+                const icono = h.tab === 'teoria' ? '📘' : h.tab === 'comandos' ? '⌨️' : '📁';
+                return `<button class="search-result" data-n="${n}">${icono} <strong>T${h.id}</strong> · ${escapeHtml(h.titulo)}
+                    <small>…${escapeHtml(trozo).replace(re, m => `<mark>${m}</mark>`)}…</small></button>`;
+            }).join('');
+            res.querySelectorAll('.search-result').forEach(b => b.onclick = () => {
+                const h = hits[Number(b.dataset.n)];
+                if (h.tab === 'teoria') irA(h.id, 'teoria', h.sec);
+                else {
+                    irA(h.id, h.tab);
+                    const f = document.getElementById('filter');
+                    if (f) { f.value = h.titulo; f.dispatchEvent(new Event('input')); }
+                }
+            });
+        }
+
+        // ---------------- Arranque ----------------
+        function cargarScript(src) {
+            return new Promise(resolve => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.onload = () => resolve(true);
+                s.onerror = () => resolve(false);
+                document.head.appendChild(s);
+            });
+        }
+
+        function leerHash() {
+            const m = location.hash.match(/^#tema-(\d+)(?:-(\d+))?/);
+            if (!m) return null;
+            return { tema: Number(m[1]), sec: m[2] !== undefined ? Number(m[2]) : undefined };
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initializeTheme();
+            await Promise.all(TEMAS.map(t => cargarScript(`resumenes/tema${t.id}.js`)));
+            construirIndice();
+            document.getElementById('search').addEventListener('input', e => buscar(e.target.value));
+            document.getElementById('mobile-select').addEventListener('change', e => irA(Number(e.target.value)));
+            const h = leerHash();
+            const primero = TEMAS.find(t => RESUMENES[t.id]) || TEMAS[0];
+            if (h && TEMAS.some(t => t.id === h.tema)) irA(h.tema, 'teoria', h.sec);
+            else irA(primero.id);
+        });
+    </script>
+</body>
+
+</html>

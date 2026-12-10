@@ -117,6 +117,9 @@
         .header-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.05); }
         .theme-toggle { left: 30px; }
         .home-btn { left: 30px; top: 70px; }
+        .apuntes-link { right: 30px; text-decoration: none; }
+        .obj-list .apuntes-row { padding: 8px 0 0; border-top: 1px dashed var(--border-color); font-size: 0.9em; }
+        .obj-list .apuntes-row a { color: var(--primary-color); font-weight: 600; }
 
         .timer {
             position: absolute;
@@ -510,6 +513,7 @@
         <div class="header">
             <button class="header-btn theme-toggle" onclick="toggleTheme()" id="theme-toggle">🌙 Modo Oscuro</button>
             <button class="header-btn home-btn hidden" onclick="volverInicio()" id="home-btn">🏠 Inicio</button>
+            <a class="header-btn apuntes-link" href="resumenes.html" id="apuntes-btn">📖 Apuntes</a>
             <div class="timer hidden" id="timer">00:00</div>
             <h1>📚 Test LPIC-2 (Exámenes 201 y 202)</h1>
             <p>ASORC - Plataforma de Tests</p>
@@ -889,7 +893,7 @@
                                 <span><strong>${o.id}</strong> ${escapeHtml(o.nombre)} <span class="peso">peso ${o.peso}</span></span>
                                 <button class="btn btn-primary btn-small" data-obj="${o.id}" data-tema="${t.id}" ${n === 0 ? 'disabled' : ''}>Practicar (${n})</button>
                             </div>`;
-                    }).join('')}</div>`;
+                    }).join('')}<div class="apuntes-row"><a href="resumenes.html#tema-${t.id}">📖 Ver los apuntes del tema ${t.id}</a></div></div>`;
                     col.appendChild(d);
                 });
                 cont.appendChild(col);
@@ -1031,6 +1035,7 @@
             document.getElementById('results-view').classList.add('hidden');
             document.getElementById('test-view').classList.remove('hidden');
             document.getElementById('home-btn').classList.remove('hidden');
+            document.getElementById('apuntes-btn').classList.add('hidden');
             document.getElementById('timer').classList.remove('hidden');
             document.getElementById('live-ok-item').classList.toggle('hidden', !opciones.inmediata);
             document.getElementById('legend').innerHTML = opciones.inmediata
@@ -1392,6 +1397,7 @@
             document.getElementById('results-view').classList.add('hidden');
             document.getElementById('setup-view').classList.remove('hidden');
             document.getElementById('home-btn').classList.add('hidden');
+            document.getElementById('apuntes-btn').classList.remove('hidden');
             document.getElementById('timer').classList.add('hidden');
             renderTemas();
             renderTemario();
@@ -1433,8 +1439,11 @@
 
             await Promise.all(ARCHIVOS_PREGUNTAS.map(cargarScript));
 
-            // Por defecto, todos los temas que tengan preguntas
-            TEMAS.forEach(t => { if (BANCO.some(q => q.tema === t.id)) cfg.temas.add(t.id); });
+            // index.html?tema=N (enlace desde los apuntes) preselecciona solo ese tema;
+            // si no, todos los temas que tengan preguntas
+            const temaUrl = parseInt(new URLSearchParams(location.search).get('tema'));
+            if (TEMAS.some(t => t.id === temaUrl)) cfg.temas.add(temaUrl);
+            else TEMAS.forEach(t => { if (BANCO.some(q => q.tema === t.id)) cfg.temas.add(t.id); });
             renderTemas();
             renderTemario();
             actualizarResumen();
