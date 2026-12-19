@@ -279,26 +279,54 @@
         .stat-number { font-size: 2em; font-weight: bold; color: var(--primary-color); }
         .stat-label { color: var(--muted-text); font-size: 0.9em; }
 
-        .navigation-panel { background: var(--light-bg); padding: 20px; border-bottom: 1px solid var(--border-color); }
-        .navigation-title { font-weight: bold; margin-bottom: 15px; color: var(--primary-color); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .navigation-panel { background: var(--light-bg); padding: 14px 30px; border-bottom: 1px solid var(--border-color); }
+        .navigation-title { font-weight: bold; margin-bottom: 10px; color: var(--primary-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.95em; }
+        .nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .legend { font-weight: normal; font-size: 0.8em; color: var(--muted-text); }
         .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; }
+        .nav-toggle { background: none; border: 1px solid var(--border-color); border-radius: 14px; padding: 3px 12px; cursor: pointer; color: var(--text-color); font: inherit; font-size: 0.8em; font-weight: 600; }
+        .nav-toggle:hover { border-color: var(--primary-color); color: var(--primary-color); }
 
-        .question-navigation { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; max-height: 200px; overflow-y: auto; }
+        /* Plegado: una sola fila con desplazamiento horizontal. Desplegado: rejilla completa. */
+        .question-navigation {
+            display: flex;
+            position: relative;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 8px 4px 6px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+        }
+
+        .question-navigation.expanded {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+            overflow-x: hidden;
+            overflow-y: auto;
+            max-height: 230px;
+        }
+
+        .question-navigation::-webkit-scrollbar { height: 6px; width: 6px; }
+        .question-navigation::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+        .question-navigation::-webkit-scrollbar-track { background: transparent; }
 
         .nav-question-btn {
-            width: 40px;
-            height: 40px;
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
             border: 2px solid var(--border-color);
             background: var(--container-bg);
             color: var(--muted-text);
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
-            transition: all 0.2s ease;
+            font-size: 0.85em;
+            transition: background 0.2s ease, transform 0.2s ease;
             position: relative;
         }
 
+        .question-navigation.expanded .nav-question-btn { width: 100%; }
         .nav-question-btn:hover { background: var(--option-hover); transform: scale(1.05); }
         .nav-question-btn.answered { background: var(--primary-color); color: white; border-color: var(--primary-color); opacity: 0.75; }
         .nav-question-btn.ok { background: var(--success-color); color: white; border-color: var(--success-color); }
@@ -623,7 +651,10 @@
 
             <div class="navigation-panel">
                 <div class="navigation-title">🧭 Navegación por preguntas
-                    <span class="legend" id="legend"></span>
+                    <span class="nav-right">
+                        <span class="legend" id="legend"></span>
+                        <button class="nav-toggle" id="nav-toggle" onclick="toggleNavegacion()">▾ Ver todas</button>
+                    </span>
                 </div>
                 <div class="question-navigation" id="question-navigation"></div>
             </div>
@@ -1096,7 +1127,36 @@
                 b.onclick = () => goToQuestion(i);
                 nav.appendChild(b);
             });
+            // Con pocas preguntas se ven todas; con muchas, una fila plegada (salvo que el usuario prefiera otra cosa)
+            let pref = null;
+            try { pref = localStorage.getItem('lpic2-nav-expandida'); } catch (e) { }
+            aplicarNavegacion(pref === null ? test.qs.length <= 30 : pref === '1');
             updateNavigationButtons();
+        }
+
+        function aplicarNavegacion(expandida) {
+            const nav = document.getElementById('question-navigation');
+            nav.classList.toggle('expanded', expandida);
+            document.getElementById('nav-toggle').textContent = expandida ? '▴ Plegar' : `▾ Ver todas (${test.qs.length})`;
+            centrarPreguntaActual();
+        }
+
+        function toggleNavegacion() {
+            const expandida = !document.getElementById('question-navigation').classList.contains('expanded');
+            try { localStorage.setItem('lpic2-nav-expandida', expandida ? '1' : '0'); } catch (e) { }
+            aplicarNavegacion(expandida);
+        }
+
+        // Mantiene visible el botón de la pregunta actual sin mover la página
+        function centrarPreguntaActual() {
+            const nav = document.getElementById('question-navigation');
+            const b = document.getElementById(`nav-btn-${test.current}`);
+            if (!nav || !b) return;
+            if (nav.classList.contains('expanded')) {
+                nav.scrollTop = b.offsetTop - nav.clientHeight / 2 + b.offsetHeight / 2;
+            } else {
+                nav.scrollLeft = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
+            }
         }
 
         function updateNavigationButtons() {
@@ -1109,6 +1169,7 @@
                 if (test.flagged[i]) b.classList.add('flagged');
                 if (i === test.current) b.classList.add('current');
             });
+            centrarPreguntaActual();
             updateStats();
         }
 
