@@ -579,6 +579,10 @@
                     <button data-bank="mixto" class="active">🔀 Mixto</button>
                 </div>
                 <p class="hint" id="bank-hint"></p>
+                <div class="options-row" style="margin-top: 12px;">
+                    <label><input type="checkbox" id="opt-unica" checked> Solo preguntas de una única respuesta (como el examen de la asignatura)</label>
+                </div>
+                <p class="hint" id="unica-hint"></p>
             </div>
 
             <div class="setup-block" id="temas-block">
@@ -744,7 +748,7 @@
         };
 
         const STORAGE_KEY = 'lpic2-historial';
-        const cfg = { mode: 'practica', bank: 'mixto', temas: new Set(), objetivo: null };
+        const cfg = { mode: 'practica', bank: 'mixto', temas: new Set(), objetivo: null, soloUnica: true };
         let test = null;
         let timerInterval = null;
 
@@ -848,8 +852,26 @@
         }
 
         // ---------------- Pantalla de inicio ----------------
+        // Con «solo una respuesta» se quitan las de elegir varias y las de escribir el comando
+        function bancoActivo() {
+            return cfg.soloUnica ? BANCO.filter(q => !esMulti(q) && !esTexto(q)) : BANCO;
+        }
+
+        function setSoloUnica(valor) {
+            cfg.soloUnica = valor;
+            try { localStorage.setItem('lpic2-solo-unica', valor ? '1' : '0'); } catch (e) { }
+            const quitadas = BANCO.length - BANCO.filter(q => !esMulti(q) && !esTexto(q)).length;
+            document.getElementById('unica-hint').textContent = valor
+                ? `Se ocultan ${quitadas} preguntas de «elige DOS» y de escribir el comando.`
+                : 'Incluye también «elige DOS» y escribir el comando (formato del examen oficial de LPI).';
+            renderTemas();
+            renderTemario();
+            actualizarResumen();
+        }
+
         function preguntasDelBanco(bank) {
-            return bank === 'mixto' ? BANCO : BANCO.filter(q => q.banco === bank);
+            const base = bancoActivo();
+            return bank === 'mixto' ? base : base.filter(q => q.banco === bank);
         }
 
         function contarTema(bank, temaId) {
@@ -858,7 +880,7 @@
 
         function statsTema(temaId) {
             const h = leerHistorial();
-            const qs = BANCO.filter(q => q.tema === temaId);
+            const qs = bancoActivo().filter(q => q.tema === temaId);
             let vistas = 0, ok = 0, total = 0;
             qs.forEach(q => {
                 const r = h[q.uid];
@@ -919,7 +941,7 @@
                     d.className = 'temario-tema';
                     d.innerHTML = `<summary>Tema ${t.id}: ${escapeHtml(t.nombre)} <span class="peso">≈${pesoTema} preg.</span></summary>
                         <div class="obj-list">${t.objetivos.map(o => {
-                        const n = BANCO.filter(q => q.objetivo === o.id).length;
+                        const n = preguntasDelBanco(cfg.bank).filter(q => q.objetivo === o.id).length;
                         return `<div class="obj-row">
                                 <span><strong>${o.id}</strong> ${escapeHtml(o.nombre)} <span class="peso">peso ${o.peso}</span></span>
                                 <button class="btn btn-primary btn-small" data-obj="${o.id}" data-tema="${t.id}" ${n === 0 ? 'disabled' : ''}>Practicar (${n})</button>
@@ -936,7 +958,7 @@
 
         function fallosPendientes() {
             const h = leerHistorial();
-            return BANCO.filter(q => h[q.uid] && h[q.uid].last === 0);
+            return bancoActivo().filter(q => h[q.uid] && h[q.uid].last === 0);
         }
 
         function actualizarResumen() {
@@ -986,7 +1008,7 @@
             const base = preguntasDelBanco(cfg.bank);
             if (cfg.mode === 'fallos') {
                 const ids = new Set(fallosPendientes().map(q => q.uid));
-                return BANCO.filter(q => ids.has(q.uid));
+                return bancoActivo().filter(q => ids.has(q.uid));
             }
             if (cfg.mode === 'sim201') return base.filter(q => TEMAS.find(t => t.id === q.tema).examen === 201);
             if (cfg.mode === 'sim202') return base.filter(q => TEMAS.find(t => t.id === q.tema).examen === 202);
@@ -1039,7 +1061,7 @@
 
         function practicarObjetivo(objId) {
             const pool = preguntasDelBanco(cfg.bank).filter(q => q.objetivo === objId);
-            const lista = pool.length ? pool : BANCO.filter(q => q.objetivo === objId);
+            const lista = pool.length ? pool : bancoActivo().filter(q => q.objetivo === objId);
             iniciarTest(shuffleArray(lista), {
                 inmediata: true,
                 penal: document.getElementById('opt-penal').checked,
@@ -1505,9 +1527,14 @@
             const temaUrl = parseInt(new URLSearchParams(location.search).get('tema'));
             if (TEMAS.some(t => t.id === temaUrl)) cfg.temas.add(temaUrl);
             else TEMAS.forEach(t => { if (BANCO.some(q => q.tema === t.id)) cfg.temas.add(t.id); });
-            renderTemas();
-            renderTemario();
-            actualizarResumen();
+
+            // Por defecto solo preguntas de una respuesta; se recuerda si el usuario lo cambia
+            let unica = null;
+            try { unica = localStorage.getItem('lpic2-solo-unica'); } catch (e) { }
+            const chkUnica = document.getElementById('opt-unica');
+            chkUnica.checked = unica !== '0';
+            chkUnica.addEventListener('change', () => setSoloUnica(chkUnica.checked));
+            setSoloUnica(chkUnica.checked);
         });
     </script>
 </body>
