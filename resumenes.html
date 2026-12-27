@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apuntes LPIC-2 (ASORC)</title>
+    <title>Apuntes LPIC-2 y prácticas (ASORC)</title>
 
     <script src="preguntas/index.js"></script>
     <script src="resumenes/index.js"></script>
@@ -385,8 +385,8 @@
         <div class="header">
             <button class="header-btn theme-toggle" onclick="toggleTheme()" id="theme-toggle">🌙 Modo Oscuro</button>
             <a class="header-btn tests-link" href="index.html">📝 Ir a los tests</a>
-            <h1>📖 Apuntes LPIC-2</h1>
-            <p>ASORC - Resúmenes por tema para estudiar los exámenes 201 y 202</p>
+            <h1>📖 Apuntes de LPIC-2 y de las prácticas</h1>
+            <p>ASORC - Resúmenes para estudiar los exámenes 201 y 202 y las prácticas 1, 2 y 3</p>
         </div>
 
         <div class="layout">
@@ -405,7 +405,7 @@
         </div>
 
         <footer class="footer">
-            Apuntes elaborados a partir de los objetivos oficiales de LPIC-2 v4.5, los resúmenes de la asignatura y la
+            Apuntes elaborados a partir de los objetivos oficiales de LPIC-2 v4.5, los resúmenes y las prácticas de la asignatura y la
             guía de estudio, con ayuda de <strong>Inteligencia Artificial</strong>. Pueden contener alguna imprecisión:
             ante la duda, consulta la documentación (<code class="inline">man</code>) o el material del profesor.
         </footer>
@@ -466,25 +466,25 @@
             const sel = document.getElementById('mobile-select');
             list.innerHTML = '';
             sel.innerHTML = '';
-            [201, 202].forEach(ex => {
+            GRUPOS.forEach(({ id: ex, titulo }) => {
                 const h = document.createElement('div');
                 h.className = 'exam-title';
-                h.textContent = `Examen ${ex}`;
+                h.textContent = titulo;
                 list.appendChild(h);
                 const group = document.createElement('optgroup');
-                group.label = `Examen ${ex}`;
+                group.label = titulo;
                 TEMAS.filter(t => t.examen === ex).forEach(t => {
                     const pr = progresoTema(t.id);
                     const b = document.createElement('button');
                     b.className = 'tema-link' + (t.id === estado.tema ? ' active' : '') + (pr ? '' : ' missing');
-                    b.innerHTML = `${t.id}. ${escapeHtml(t.nombre)}
+                    b.innerHTML = `${t.id > 100 ? t.id - 100 : t.id}. ${escapeHtml(t.nombre)}
                         <span class="meta">${pr ? `${pr.hechas}/${pr.total} secciones estudiadas` : 'Próximamente'}</span>
                         ${pr ? `<div class="mini-bar"><div style="width:${pr.pct}%"></div></div>` : ''}`;
                     b.onclick = () => irA(t.id);
                     list.appendChild(b);
                     const o = document.createElement('option');
                     o.value = t.id;
-                    o.textContent = `Tema ${t.id}: ${t.nombre}${pr ? ` (${pr.pct}%)` : ''}`;
+                    o.textContent = `${etiquetaTema(t.id)}: ${t.nombre}${pr ? ` (${pr.pct}%)` : ''}`;
                     if (t.id === estado.tema) o.selected = true;
                     group.appendChild(o);
                 });
@@ -529,8 +529,8 @@
             const pesoTema = t.objetivos.reduce((s, o) => s + o.peso, 0);
 
             let html = `<div class="tema-head">
-                <h2>Tema ${t.id}: ${escapeHtml(t.nombre)}</h2>
-                <div class="en">${escapeHtml(t.en)} · Examen ${t.examen} · ≈${pesoTema} preguntas de 60</div>
+                <h2>${etiquetaTema(t.id)}: ${escapeHtml(t.nombre)}</h2>
+                <div class="en">${t.examen === 'practicas' ? `Prácticas de la asignatura · ${pesoTema} de las 40 preguntas del simulacro` : `${escapeHtml(t.en)} · Examen ${t.examen} · ≈${pesoTema} preguntas de 60`}</div>
             </div>
             <div class="chips">${t.objetivos.map(o => `<span class="chip"><b>${o.id}</b> ${escapeHtml(o.nombre)} · peso ${o.peso}</span>`).join('')}</div>`;
 
@@ -549,7 +549,7 @@
 
             html += `<p class="intro">${inline(r.intro || '')}</p>
             <div class="head-actions">
-                <a class="btn btn-primary" href="index.html?tema=${t.id}">📝 Hacer test de este tema</a>
+                <a class="btn btn-primary" href="index.html?tema=${t.id}">📝 Hacer test de ${t.examen === 'practicas' ? 'esta práctica' : 'este tema'}</a>
                 <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir / PDF</button>
             </div>
             <div class="tabs">${tabs.map(([id, label, n]) =>
@@ -664,7 +664,7 @@
                 const pos = h.texto.toLowerCase().indexOf(q);
                 const trozo = h.texto.slice(Math.max(0, pos - 40), pos + 60).replace(/`/g, '');
                 const icono = h.tab === 'teoria' ? '📘' : h.tab === 'comandos' ? '⌨️' : '📁';
-                return `<button class="search-result" data-n="${n}">${icono} <strong>T${h.id}</strong> · ${escapeHtml(h.titulo)}
+                return `<button class="search-result" data-n="${n}">${icono} <strong>${h.id > 100 ? 'P' + (h.id - 100) : 'T' + h.id}</strong> · ${escapeHtml(h.titulo)}
                     <small>…${escapeHtml(trozo).replace(re, m => `<mark>${m}</mark>`)}…</small></button>`;
             }).join('');
             res.querySelectorAll('.search-result').forEach(b => b.onclick = () => {
@@ -697,7 +697,7 @@
 
         document.addEventListener('DOMContentLoaded', async () => {
             initializeTheme();
-            await Promise.all(TEMAS.map(t => cargarScript(`resumenes/tema${t.id}.js`)));
+            await Promise.all(TEMAS.map(t => cargarScript(t.examen === 'practicas' ? `resumenes/practica${t.id - 100}.js` : `resumenes/tema${t.id}.js`)));
             construirIndice();
             document.getElementById('search').addEventListener('input', e => buscar(e.target.value));
             document.getElementById('mobile-select').addEventListener('change', e => irA(Number(e.target.value)));

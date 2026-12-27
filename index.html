@@ -543,7 +543,7 @@
             <button class="header-btn home-btn hidden" onclick="volverInicio()" id="home-btn">🏠 Inicio</button>
             <a class="header-btn apuntes-link" href="resumenes.html" id="apuntes-btn">📖 Apuntes</a>
             <div class="timer hidden" id="timer">00:00</div>
-            <h1>📚 Test LPIC-2 (Exámenes 201 y 202)</h1>
+            <h1>📚 Tests de LPIC-2 y de las prácticas</h1>
             <p>ASORC - Plataforma de Tests</p>
         </div>
 
@@ -564,6 +564,10 @@
                         <strong>🎓 Simulacro examen 202</strong>
                         <span>60 preguntas, 90 min, repartidas según el peso oficial de cada objetivo.</span>
                     </button>
+                    <button class="card-choice" data-mode="simprac">
+                        <strong>🧪 Simulacro de prácticas</strong>
+                        <span>40 preguntas, 60 min, repartidas entre los servicios de las prácticas 1, 2 y 3.</span>
+                    </button>
                     <button class="card-choice" data-mode="fallos" id="mode-fallos">
                         <strong>🔁 Repasar mis fallos</strong>
                         <span id="fallos-desc">Preguntas que fallaste la última vez que salieron.</span>
@@ -572,7 +576,7 @@
             </div>
 
             <div class="setup-block">
-                <div class="section-title">2. Banco de preguntas</div>
+                <div class="section-title">2. Banco de preguntas de LPIC-2</div>
                 <div class="seg" id="bank-seg">
                     <button data-bank="oficial">🏅 Estilo oficial</button>
                     <button data-bank="extendido">📖 Extendido</button>
@@ -622,8 +626,8 @@
             </div>
 
             <div class="setup-block" style="margin-top: 35px;">
-                <div class="section-title">📋 Temario LPIC-2: lo que entra en cada examen</div>
-                <p class="hint" style="margin-bottom: 12px;">Cada examen tiene 60 preguntas y 90 minutos. El peso indica cuántas
+                <div class="section-title">📋 Temario: practicar por objetivo</div>
+                <p class="hint" style="margin-bottom: 12px;">Cada examen de LPIC-2 tiene 60 preguntas y 90 minutos. El peso indica cuántas
                     preguntas suele haber de cada objetivo (la suma de pesos de cada examen es 60). Pulsa «Practicar» para
                     hacer todas las preguntas de un objetivo concreto.</p>
                 <div class="temas-grid" id="temario"></div>
@@ -727,7 +731,7 @@
 
         <footer class="disclaimer-footer">
             <p>⚠️ <strong>Aviso:</strong> preguntas elaboradas a partir de los objetivos oficiales de
-                <strong>LPIC-2 v4.5 (exámenes 201 y 202)</strong> y del material de la asignatura. El banco
+                <strong>LPIC-2 v4.5 (exámenes 201 y 202)</strong> y del material y las prácticas de la asignatura. El banco
                 «Estilo oficial» imita el formato del examen real de LPI, pero <strong>no son preguntas oficiales de LPI</strong>.
                 Han sido generadas con ayuda de <strong>Inteligencia Artificial</strong> con fines de estudio, por lo que
                 podrían contener alguna imprecisión.</p>
@@ -741,11 +745,21 @@
             ARCHIVOS_PREGUNTAS.push(`preguntas/oficial/tema${t}.js`, `preguntas/extendido/tema${t}.js`);
         }
 
+        for (let p = 1; p <= 3; p++) ARCHIVOS_PREGUNTAS.push(`preguntas/practicas/practica${p}.js`);
+
         const BANK_INFO = {
             oficial: 'Preguntas con el formato del examen real: respuesta única, «elige DOS» y escribir el comando. Lo que más cae.',
             extendido: 'Preguntas de ampliación que repasan a fondo cada fichero, comando y opción de los objetivos.',
             mixto: 'Mezcla los dos bancos. Es la opción recomendada para preparar el examen.'
         };
+
+        const SIMULACROS = {
+            sim201: { grupo: 201, preguntas: 60, minutos: 90, titulo: 'Simulacro 201' },
+            sim202: { grupo: 202, preguntas: 60, minutos: 90, titulo: 'Simulacro 202' },
+            simprac: { grupo: 'practicas', preguntas: 40, minutos: 60, titulo: 'Simulacro de prácticas' }
+        };
+
+        const NOMBRE_BANCO = { oficial: 'Estilo oficial', extendido: 'Extendido', practicas: 'Prácticas' };
 
         const STORAGE_KEY = 'lpic2-historial';
         const cfg = { mode: 'practica', bank: 'mixto', temas: new Set(), objetivo: null, soloUnica: true };
@@ -871,7 +885,8 @@
 
         function preguntasDelBanco(bank) {
             const base = bancoActivo();
-            return bank === 'mixto' ? base : base.filter(q => q.banco === bank);
+            // Las preguntas de prácticas no dependen del banco elegido
+            return bank === 'mixto' ? base : base.filter(q => q.banco === bank || q.banco === 'practicas');
         }
 
         function contarTema(bank, temaId) {
@@ -892,10 +907,10 @@
         function renderTemas() {
             const grid = document.getElementById('temas-grid');
             grid.innerHTML = '';
-            [201, 202].forEach(ex => {
+            GRUPOS.forEach(({ id: ex, titulo }) => {
                 const col = document.createElement('div');
                 col.className = 'exam-col';
-                col.innerHTML = `<h3>Examen ${ex}
+                col.innerHTML = `<h3>${titulo}
                     <span><button class="link-btn" data-ex="${ex}" data-act="all">todos</button> ·
                     <button class="link-btn" data-ex="${ex}" data-act="none">ninguno</button></span></h3>`;
                 TEMAS.filter(t => t.examen === ex).forEach(t => {
@@ -906,7 +921,7 @@
                     row.innerHTML = `
                         <input type="checkbox" value="${t.id}" ${cfg.temas.has(t.id) ? 'checked' : ''} ${n === 0 ? 'disabled' : ''}>
                         <div class="tema-info">
-                            <div>Tema ${t.id}: ${escapeHtml(t.nombre)}</div>
+                            <div>${etiquetaTema(t.id)}: ${escapeHtml(t.nombre)}</div>
                             <div class="tema-meta">${n} preguntas · ${s.vistas}/${s.total} vistas${s.pct !== null ? ` · ${s.pct}% acierto` : ''}</div>
                             <div class="mini-bar"><div style="width:${s.total ? s.vistas * 100 / s.total : 0}%"></div></div>
                         </div>`;
@@ -920,8 +935,8 @@
             });
             grid.querySelectorAll('.link-btn').forEach(b => b.addEventListener('click', e => {
                 e.preventDefault();
-                const ex = parseInt(b.dataset.ex);
-                TEMAS.filter(t => t.examen === ex && contarTema(cfg.bank, t.id) > 0).forEach(t => {
+                const ex = b.dataset.ex;
+                TEMAS.filter(t => String(t.examen) === ex && contarTema(cfg.bank, t.id) > 0).forEach(t => {
                     if (b.dataset.act === 'all') cfg.temas.add(t.id); else cfg.temas.delete(t.id);
                 });
                 renderTemas();
@@ -932,21 +947,21 @@
         function renderTemario() {
             const cont = document.getElementById('temario');
             cont.innerHTML = '';
-            [201, 202].forEach(ex => {
+            GRUPOS.forEach(({ id: ex, titulo }) => {
                 const col = document.createElement('div');
-                col.innerHTML = `<h3 style="margin-bottom:10px;">Examen ${ex}</h3>`;
+                col.innerHTML = `<h3 style="margin-bottom:10px;">${titulo}</h3>`;
                 TEMAS.filter(t => t.examen === ex).forEach(t => {
                     const pesoTema = t.objetivos.reduce((s, o) => s + o.peso, 0);
                     const d = document.createElement('details');
                     d.className = 'temario-tema';
-                    d.innerHTML = `<summary>Tema ${t.id}: ${escapeHtml(t.nombre)} <span class="peso">≈${pesoTema} preg.</span></summary>
+                    d.innerHTML = `<summary>${etiquetaTema(t.id)}: ${escapeHtml(t.nombre)} <span class="peso">≈${pesoTema} preg.</span></summary>
                         <div class="obj-list">${t.objetivos.map(o => {
                         const n = preguntasDelBanco(cfg.bank).filter(q => q.objetivo === o.id).length;
                         return `<div class="obj-row">
                                 <span><strong>${o.id}</strong> ${escapeHtml(o.nombre)} <span class="peso">peso ${o.peso}</span></span>
                                 <button class="btn btn-primary btn-small" data-obj="${o.id}" data-tema="${t.id}" ${n === 0 ? 'disabled' : ''}>Practicar (${n})</button>
                             </div>`;
-                    }).join('')}<div class="apuntes-row"><a href="resumenes.html#tema-${t.id}">📖 Ver los apuntes del tema ${t.id}</a></div></div>`;
+                    }).join('')}<div class="apuntes-row"><a href="resumenes.html#tema-${t.id}">📖 Ver los apuntes: ${etiquetaTema(t.id)}</a></div></div>`;
                     col.appendChild(d);
                 });
                 cont.appendChild(col);
@@ -976,11 +991,12 @@
             document.getElementById('bank-hint').textContent = BANK_INFO[cfg.bank];
 
             const pool = construirPool();
-            const n = Math.min(pool.length, cfg.mode.startsWith('sim') ? 60 : numPreguntas(pool.length));
+            const sim = SIMULACROS[cfg.mode];
+            const n = Math.min(pool.length, sim ? sim.preguntas : numPreguntas(pool.length));
             let resumen;
             if (BANCO.length === 0) resumen = '⚠️ No se han podido cargar las preguntas.';
             else if (pool.length === 0) resumen = 'Selecciona al menos un tema.';
-            else if (cfg.mode.startsWith('sim')) resumen = `Simulacro: <strong>${n}</strong> preguntas en 90 minutos, sin corrección hasta el final. Disponibles: ${pool.length}.`;
+            else if (sim) resumen = `Simulacro: <strong>${n}</strong> preguntas en ${sim.minutos} minutos, sin corrección hasta el final. Disponibles: ${pool.length}.`;
             else resumen = `Se harán <strong>${n}</strong> preguntas de ${pool.length} disponibles.`;
             document.getElementById('start-summary').innerHTML = resumen;
             document.getElementById('start-btn').disabled = pool.length === 0;
@@ -1010,13 +1026,13 @@
                 const ids = new Set(fallosPendientes().map(q => q.uid));
                 return bancoActivo().filter(q => ids.has(q.uid));
             }
-            if (cfg.mode === 'sim201') return base.filter(q => TEMAS.find(t => t.id === q.tema).examen === 201);
-            if (cfg.mode === 'sim202') return base.filter(q => TEMAS.find(t => t.id === q.tema).examen === 202);
+            const sim = SIMULACROS[cfg.mode];
+            if (sim) return base.filter(q => TEMAS.find(t => t.id === q.tema).examen === sim.grupo);
             return base.filter(q => cfg.temas.has(q.tema));
         }
 
-        // Selección ponderada para simulacros: tantas preguntas por objetivo como su peso oficial.
-        function seleccionSimulacro(pool, examen) {
+        // Selección ponderada para simulacros: tantas preguntas por objetivo como su peso.
+        function seleccionSimulacro(pool, examen, total) {
             const elegidas = [];
             const usadas = new Set();
             const coger = (lista, n) => {
@@ -1033,7 +1049,7 @@
                 const yaTema = elegidas.filter(q => q.tema === t.id).length;
                 if (yaTema < cuotaTema) coger(delTema, cuotaTema - yaTema);
             });
-            if (elegidas.length < 60) coger(pool, 60 - elegidas.length);
+            if (elegidas.length < total) coger(pool, total - elegidas.length);
             return shuffleArray(elegidas);
         }
 
@@ -1042,10 +1058,10 @@
             const pool = construirPool();
             if (!pool.length) return;
             let preguntas, opciones;
-            if (cfg.mode.startsWith('sim')) {
-                const examen = cfg.mode === 'sim201' ? 201 : 202;
-                preguntas = seleccionSimulacro(pool, examen);
-                opciones = { inmediata: false, penal: false, minutos: 90, titulo: `Simulacro ${examen}`, simulacro: true };
+            const sim = SIMULACROS[cfg.mode];
+            if (sim) {
+                preguntas = seleccionSimulacro(pool, sim.grupo, sim.preguntas);
+                opciones = { inmediata: false, penal: false, minutos: sim.minutos, titulo: sim.titulo, simulacro: true, practicas: sim.grupo === 'practicas' };
             } else {
                 preguntas = shuffleArray(pool).slice(0, numPreguntas(pool.length));
                 opciones = {
@@ -1222,9 +1238,9 @@
 
             document.getElementById('question-number').textContent = `${test.opts.titulo} · ${i + 1} / ${test.qs.length}`;
             document.getElementById('badges').innerHTML =
-                `<span class="badge">Tema ${q.tema}: ${escapeHtml(tema ? tema.nombre : '')}</span>` +
+                `<span class="badge">${etiquetaTema(q.tema)}: ${escapeHtml(tema ? tema.nombre : '')}</span>` +
                 (q.objetivo ? `<span class="badge">${q.objetivo}</span>` : '') +
-                `<span class="badge ${q.banco === 'oficial' ? 'oficial' : ''}">${q.banco === 'oficial' ? 'Estilo oficial' : 'Extendido'}</span>`;
+                `<span class="badge ${q.banco === 'oficial' ? 'oficial' : ''}">${NOMBRE_BANCO[q.banco]}</span>`;
             const fb = document.getElementById('flag-btn');
             fb.classList.toggle('on', test.flagged[i]);
             fb.textContent = test.flagged[i] ? '⚑ Marcada' : '⚑ Marcar para revisar';
@@ -1406,7 +1422,12 @@
             const scoreEl = document.getElementById('final-score');
             const msg = document.getElementById('score-message');
             let nota;
-            if (test.opts.simulacro) {
+            if (test.opts.practicas && test.opts.simulacro) {
+                nota = Math.round(ok * 100 / n) / 10;
+                const conResta = Math.max(0, Math.round((ok - ko / 3) * 100 / n) / 10);
+                scoreEl.textContent = `${nota}/10`;
+                msg.textContent = `Si los fallos restaran 1/3, tendrías un ${conResta}. Tiempo usado: ${fmtTiempo(test.elapsed)}.`;
+            } else if (test.opts.simulacro) {
                 const pct = Math.round(ok * 1000 / n) / 10;
                 nota = pct / 10;
                 scoreEl.textContent = `${pct}%`;
@@ -1434,7 +1455,7 @@
                 const t = TEMAS.find(x => x.id === id);
                 const p = porTema[id];
                 const pct = Math.round(p.ok * 100 / p.total);
-                return `<tr><td>Tema ${id}: ${escapeHtml(t ? t.nombre : '')}</td><td class="num">${p.ok}/${p.total}</td>
+                return `<tr><td>${etiquetaTema(id)}: ${escapeHtml(t ? t.nombre : '')}</td><td class="num">${p.ok}/${p.total}</td>
                     <td style="width:35%"><div class="mini-bar" style="height:8px"><div style="width:${pct}%"></div></div></td><td class="num">${pct}%</td></tr>`;
             }).join('');
             document.getElementById('breakdown').innerHTML = `<tr><th>Tema</th><th class="num">Aciertos</th><th></th><th class="num">%</th></tr>${filas}`;
@@ -1445,7 +1466,7 @@
             cont.classList.toggle('hidden', fallidas.length === 0);
             document.getElementById('failed-questions-list').innerHTML = fallidas.map(({ q, i, a }) => `
                 <div class="failed-question ${a === null ? 'blank' : ''}">
-                    <h4>Pregunta ${i + 1} · Tema ${q.tema}${q.objetivo ? ' · ' + q.objetivo : ''}</h4>
+                    <h4>Pregunta ${i + 1} · ${etiquetaTema(q.tema)}${q.objetivo ? ' · ' + q.objetivo : ''}</h4>
                     <div>${formatText(q.text)}</div>
                     <p><strong>Tu respuesta:</strong> ${formatInline(textoRespuestaUsuario(q, a))}</p>
                     <p><strong>Respuesta correcta:</strong> ${formatInline(textoRespuestaCorrecta(q))}</p>
@@ -1523,10 +1544,10 @@
             await Promise.all(ARCHIVOS_PREGUNTAS.map(cargarScript));
 
             // index.html?tema=N (enlace desde los apuntes) preselecciona solo ese tema;
-            // si no, todos los temas que tengan preguntas
+            // si no, todos los temas de LPIC-2 que tengan preguntas (las prácticas se eligen aparte)
             const temaUrl = parseInt(new URLSearchParams(location.search).get('tema'));
             if (TEMAS.some(t => t.id === temaUrl)) cfg.temas.add(temaUrl);
-            else TEMAS.forEach(t => { if (BANCO.some(q => q.tema === t.id)) cfg.temas.add(t.id); });
+            else TEMAS.forEach(t => { if (t.examen !== 'practicas' && BANCO.some(q => q.tema === t.id)) cfg.temas.add(t.id); });
 
             // Por defecto solo preguntas de una respuesta; se recuerda si el usuario lo cambia
             let unica = null;

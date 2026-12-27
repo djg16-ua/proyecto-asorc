@@ -123,11 +123,66 @@ const TEMAS = [
             { id: "212.4", nombre: "Tareas de seguridad (nmap, fail2ban, IDS)", peso: 3 },
             { id: "212.5", nombre: "OpenVPN", peso: 2 }
         ]
+    },
+
+    // ===== Prácticas de la asignatura =====
+    // Los pesos reparten las 40 preguntas del simulacro de prácticas; son orientativos.
+    {
+        id: 101, examen: "practicas", nombre: "Instalación, red y paquetes", en: "Lab 1",
+        objetivos: [
+            { id: "P1.1", nombre: "VirtualBox e instalación de sistemas", peso: 1 },
+            { id: "P1.2", nombre: "Configuración de red", peso: 2 },
+            { id: "P1.3", nombre: "Usuarios, privilegios y versiones", peso: 1 },
+            { id: "P1.4", nombre: "Gestión de paquetes", peso: 3 }
+        ]
+    },
+    {
+        id: 102, examen: "practicas", nombre: "Servicios básicos e infraestructura", en: "Lab 2",
+        objetivos: [
+            { id: "P2.0", nombre: "Red del laboratorio y servicios", peso: 1 },
+            { id: "P2.1", nombre: "SSH", peso: 2 },
+            { id: "P2.2", nombre: "Escritorio remoto: VNC y RDP", peso: 1 },
+            { id: "P2.3", nombre: "iSCSI y TrueNAS", peso: 2 },
+            { id: "P2.4", nombre: "RAID 5", peso: 2 },
+            { id: "P2.5", nombre: "Copias de seguridad y cron", peso: 1 },
+            { id: "P2.6", nombre: "Monitorización: Nagios y PRTG", peso: 1 },
+            { id: "P2.7", nombre: "Arranque por red (PXE)", peso: 1 },
+            { id: "P2.8", nombre: "Kickstart y Wake-on-LAN", peso: 1 },
+            { id: "P2.9", nombre: "Impresión con CUPS", peso: 1 },
+            { id: "P2.10", nombre: "DHCP", peso: 1 },
+            { id: "P2.11", nombre: "DNS con BIND", peso: 2 }
+        ]
+    },
+    {
+        id: 103, examen: "practicas", nombre: "Aplicaciones, directorio y seguridad", en: "Lab 3",
+        objetivos: [
+            { id: "P3.1", nombre: "FTP con vsftpd", peso: 1 },
+            { id: "P3.2", nombre: "NFS y Samba", peso: 2 },
+            { id: "P3.3", nombre: "Servidor web y CMS", peso: 2 },
+            { id: "P3.4", nombre: "Base de datos MariaDB", peso: 1 },
+            { id: "P3.5", nombre: "Proxy Squid", peso: 2 },
+            { id: "P3.6", nombre: "Git y Nextcloud", peso: 1 },
+            { id: "P3.7", nombre: "Correo, antispam y antivirus", peso: 2 },
+            { id: "P3.8", nombre: "Trabajo en grupo con SOGo", peso: 1 },
+            { id: "P3.9", nombre: "Chat XMPP", peso: 1 },
+            { id: "P3.10", nombre: "LDAP y Active Directory", peso: 2 },
+            { id: "P3.11", nombre: "Router, cortafuegos y VPN", peso: 2 }
+        ]
     }
 ];
 
+// Grupos en los que se reparten los temas (campo «examen» de cada tema)
+const GRUPOS = [
+    { id: 201, titulo: 'Examen 201' },
+    { id: 202, titulo: 'Examen 202' },
+    { id: 'practicas', titulo: '🧪 Prácticas' }
+];
+
+// Las prácticas usan los identificadores 101, 102 y 103
+const etiquetaTema = id => id > 100 ? `Práctica ${id - 100}` : `Tema ${id}`;
+
 // Compatibilidad con la versión anterior del índice
-const temasDisponibles = TEMAS.map(t => ({ id: t.id, nombre: `Tema ${t.id}: ${t.nombre}` }));
+const temasDisponibles = TEMAS.map(t => ({ id: t.id, nombre: `${etiquetaTema(t.id)}: ${t.nombre}` }));
 
 const BANCO = [];
 
